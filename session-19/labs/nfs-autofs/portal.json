@@ -4,7 +4,7 @@
   "title": "Access Network-attached Storage",
   "instructions": "serverb exports a directory over NFS. In this lab you will learn how to mount the share manually on servera to see how it works, then configure autofs so it mounts on demand. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- List the exports of serverb and save the output in `~/exports.txt`\n- Mount the export on `/mnt/nfs-test`, read `readme.txt`, then unmount it\n- Create the master map `/etc/auto.master.d/lab.autofs` for `/shares`\n- Create `/etc/auto.lab` with the key `data` for `serverb:/export/data` (`rw,sync`)\n- Enable and start `autofs`\n- Read `/shares/data/readme.txt` and confirm the mount",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

@@ -4,7 +4,7 @@
   "title": "Search the Journal with Filters",
   "instructions": "In this lab you will learn how to use journalctl to find the messages you need: by unit, by priority, by time, by field and by number of lines. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Save the last 10 messages of `sshd.service` in `~/sshd.txt`\n- Save only the messages of priority `warning` and worse from this boot in `~/priority.txt`\n- Save the messages of the tag `labfilter` in `~/tagged.txt`\n- Save the messages of the last 30 minutes in `~/recent.txt`\n- Log a message of your own and save it, found by your user ID, in `~/mine.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

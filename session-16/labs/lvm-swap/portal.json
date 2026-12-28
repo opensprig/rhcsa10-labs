@@ -4,7 +4,7 @@
   "title": "Use a Logical Volume as Swap and Grow It",
   "instructions": "In this lab you will learn how to create a logical volume for swap, activate it permanently, then enlarge it. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create the volume group `vgswap` on `/dev/sdc`\n- Create the logical volume `lvswap` of `200 MiB`\n- Make it swap, activate it and add it to `/etc/fstab`\n- Grow `lvswap` by `100 MiB` and use the new size\n- Save the swap status in `~/swap-lv.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

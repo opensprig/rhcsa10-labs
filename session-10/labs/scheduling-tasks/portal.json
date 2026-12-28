@@ -4,7 +4,7 @@
   "title": "Schedule a Recurring System Task with Cron",
   "instructions": "In this lab you will learn how to schedule tasks on servera with cron, at and a systemd timer, and create a temporary directory rule. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- As `student`, schedule a job every 5 minutes that runs `logger labcron`\n- Create `/etc/cron.d/labbackup`: run `labbackup.sh` as root at `02:30` on weekdays\n- Queue an at job in two hours that creates `/tmp/at-ran`\n- Create `labtimer.timer` to run daily at `03:00` and enable it\n- Create `/run/lab-tmp` (mode `0750`, `root:root`, cleaned after 1 day) with `tmpfiles.d`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

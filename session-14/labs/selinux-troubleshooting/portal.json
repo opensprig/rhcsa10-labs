@@ -4,7 +4,7 @@
   "title": "Investigate and Resolve SELinux Issues",
   "instructions": "A web site on servera fails to start or serve content because of SELinux. In this lab you will learn how to find the causes, fix the port label, the file labels and a boolean, and keep SELinux in enforcing mode. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Try to start `httpd` and read why it fails\n- Allow `httpd` to use TCP port `8888`\n- Label `/srv/labsite` and its files `httpd_sys_content_t` permanently\n- Turn on `httpd_enable_homedirs` permanently\n- Start `httpd` and enable it at boot\n- Test the site on port `8888`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

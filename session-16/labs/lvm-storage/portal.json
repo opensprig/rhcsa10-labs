@@ -4,7 +4,7 @@
   "title": "Manage Storage with Logical Volume Manager",
   "instructions": "In this lab you will learn how to build a volume group from two extra disks on servera, create and mount a logical volume permanently and grow it online. The disks are normally `/dev/sdb` and `/dev/sdc`. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create a physical volume on the first disk (`/dev/sdb`)\n- Create the volume group `vglab` on it\n- Create a `300 MB` logical volume `lvdata` in `vglab`\n- Format it with XFS and mount it on `/lvdata` permanently\n- Add the second disk (`/dev/sdc`) to `vglab`\n- Grow `lvdata` by `300 MB` together with its file system",
   "snapshot_first": true,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

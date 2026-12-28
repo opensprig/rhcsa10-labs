@@ -4,7 +4,7 @@
   "title": "Set Default Permissions with umask",
   "instructions": "In this lab you will learn how the umask decides the permissions of new files and directories, how to change it for one command and how to make it permanent for one user and for all users. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Save your current `umask` in `~/umask.txt`\n- With `umask 027`, create the file `a.txt` and the directory `d` in `~/umaskdemo`\n- With `umask 077`, create the file `b.txt` in `~/umaskdemo`\n- Make `umask 027` permanent for the user `dana`\n- Make `umask 027` the default for every login with a file in `/etc/profile.d`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

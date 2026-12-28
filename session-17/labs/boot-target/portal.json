@@ -4,7 +4,7 @@
   "title": "Control and Troubleshoot the Boot Process",
   "instructions": "In this lab you will learn how to change the default boot target, add a kernel argument that survives reboots and collect boot timing and error information on servera. The lab does not need a reboot. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Make `multi-user.target` the default target\n- Add the kernel argument `lab=boot` to every installed kernel\n- Save the ten slowest boot units in `~/blame.txt`\n- Save the error messages of this boot in `~/boot-errors.txt`",
   "snapshot_first": true,
-  "duration_minutes": null,
+  "duration_minutes": 30,
   "steps": [
     {
       "id": "start",

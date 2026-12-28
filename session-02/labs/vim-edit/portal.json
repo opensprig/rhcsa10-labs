@@ -4,7 +4,7 @@
   "title": "Edit Text Files from the Command Line",
   "instructions": "In this lab you will learn how to edit a small configuration file on servera with Vim: change values, replace text, delete and add lines, then create a new file. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Change `port=8080` to `port=9090`\n- Change `mode=testing` to `mode=production` with a substitute command\n- Replace every `demo` with `shop` in one command\n- Delete the line `debug=true`\n- Change `owner=nobody` to `owner=student`\n- Add a last line: `# reviewed by student`\n- Save the file and quit Vim\n- Create `~/vimlab/todo.txt` with three lines: `buy milk`, `call mom` and `learn vim`\n- Copy the line `learn vim` so it appears twice",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 55,
   "steps": [
     {
       "id": "start",

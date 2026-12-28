@@ -4,7 +4,7 @@
   "title": "Start, Enable and Mask Services with systemctl",
   "instructions": "In this lab you will learn how to start and enable a service, mask a service so that nothing can start it, find a failed unit and clear its failed state. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Start `labping.service`\n- Enable `labping.service` so that it starts at boot\n- Mask `labold.service`\n- List the failed units and save the failed service name in `~/failed.txt`\n- Clear the failed state of `labbroken.service`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

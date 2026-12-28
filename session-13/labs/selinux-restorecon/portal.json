@@ -4,7 +4,7 @@
   "title": "Move, Copy and Restore SELinux File Labels",
   "instructions": "In this lab you will see that a moved file keeps its old label, fix it with `restorecon`, see that a copied file gets the label of its new folder, and read the default rule. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Move `/tmp/page.html` into `/srv/web3`\n- Repair the labels in `/srv/web3` with `restorecon`\n- Copy `/tmp/page2.html` into `/srv/web3` with `cp`\n- Save the listing with labels of `/srv/web3` in `~/labels.txt`\n- Save the default rule for `/srv/web3` in `~/rule.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

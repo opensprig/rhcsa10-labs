@@ -4,7 +4,7 @@
   "title": "Find an SELinux Denial in the Audit Log and Fix It",
   "instructions": "A web page returns 403 Forbidden although its file permissions are correct. In this lab you will learn how to find the SELinux denial in the audit log, read the types in it, repair the label permanently and test the page. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Request `http://localhost/blog/` with `curl` and confirm the 403 error\n- Find the denial in the audit log and save it in `~/avc.txt`\n- Write the target type of the denied file in `~/denied-type.txt`\n- Label `/srv/blog` and its content `httpd_sys_content_t` permanently\n- Request the page again and check that it works",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

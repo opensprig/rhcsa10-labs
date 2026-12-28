@@ -4,7 +4,7 @@
   "title": "Manage Network Configuration",
   "instructions": "In this lab you will learn how to configure a practice network connection with nmcli on servera, add addresses and DNS settings and create a local name entry. The lab uses a separate dummy interface so your normal connection is never changed. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- List your devices, connections and addresses\n- Create the connection `labnet` on a `dummy` interface `dummy1` with the address `10.99.0.1/24`\n- Add the second address `10.99.0.2/24` to `labnet`\n- Set the DNS server `10.99.0.53` and search domain `lab.example.com` on `labnet`\n- Bring `labnet` up and check the addresses\n- Add the name `app.lab.example.com` (alias `app`) for `10.99.0.10` to `/etc/hosts`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

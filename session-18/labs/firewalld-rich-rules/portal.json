@@ -4,7 +4,7 @@
   "title": "Open Ports Safely and Write a Rich Rule",
   "instructions": "In this lab you will learn how to open a port and a service permanently in the default zone, add a rich rule that rejects one network from reaching http, see the difference between runtime and permanent changes and save the active rules. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Open `8443/tcp` permanently in the default zone\n- Allow the service `https` permanently in the default zone\n- Reject `http` from `192.0.2.0/24` with a rich rule\n- Open `7777/tcp` for the running firewall only, then reload\n- Save the active rules of the default zone in `~/fw-list.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

@@ -4,7 +4,7 @@
   "title": "Install and Update Software with RPM",
   "instructions": "In this lab you will learn how to query RPM packages, install software with DNF and enable a local repository on servera. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**. The machine must be registered and have working repositories.\n\n**Objectives**\n\n- Find which package owns `/etc/ssh/sshd_config` and save the name in `~/owner.txt`\n- Create the repository file `/etc/yum.repos.d/lab-local.repo`\n- Confirm that `lab-local` is listed\n- Install `tree` from the `lab-local` repository only\n- Install `lsof` from the normal repositories\n- Look at the transaction history",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

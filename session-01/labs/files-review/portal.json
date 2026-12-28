@@ -4,7 +4,7 @@
   "title": "Manage Files from the Command Line",
   "instructions": "In this lab you will learn how to sort a messy inbox on serverb into organised directories using wildcards and brace expansion instead of handling files one by one. Start the lab on **workstation**, do the tasks on **serverb**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create `~/sorted` with `invoices`, `receipts`, `notes`, `photos` and `reports`\n- Move the 2025 invoices to `~/sorted/invoices`\n- Move all receipts to `~/sorted/receipts`\n- Copy (do not move) the notes to `~/sorted/notes`\n- Move `photo1.jpg` and `photo2.jpg` to `~/sorted/photos`\n- Create `q1.txt` to `q4.txt` in `~/sorted/reports` with one `touch`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

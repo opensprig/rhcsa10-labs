@@ -4,7 +4,7 @@
   "title": "Gain Superuser Access",
   "instructions": "In this lab you will learn how `su` and `sudo` differ on servera, how to give one user full administrative rights through the wheel group, and how to allow another user to run a single command. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Check your groups and `sudo` rights\n- Switch to root with `su -` and `exit`\n- Compare `sudo whoami` with `sudo -u devuser whoami`\n- Show that `devuser` cannot use `sudo` yet\n- Add `devuser` to the `wheel` group without removing other groups\n- Check that `devuser` now has `sudo`\n- Create `/etc/sudoers.d/opsuser` with `visudo`\n- Test `opsuser`: `status` works, `restart` is refused",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 50,
   "steps": [
     {
       "id": "start",

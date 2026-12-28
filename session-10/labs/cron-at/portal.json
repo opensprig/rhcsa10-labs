@@ -4,7 +4,7 @@
   "title": "Schedule Jobs with cron and at",
   "instructions": "In this lab you will learn how to create a recurring job in a user crontab and in a system cron file, queue a one-time job with at and remove another queued job. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Add a crontab entry for `student` that runs `/home/student/backup.sh` at `02:30` on weekdays\n- Create `/etc/cron.d/labreport` to run `labreport.sh` as root every day at `06:00`\n- Queue an at job that creates `~/at-ran` in two hours\n- Remove the at job that would create `/home/student/oldjob.done`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 30,
   "steps": [
     {
       "id": "start",

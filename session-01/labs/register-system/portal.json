@@ -4,7 +4,7 @@
   "title": "Register Systems for Red Hat Support",
   "instructions": "In this lab you will learn how to register your three lab machines (workstation, servera and serverb) with your free Red Hat Developer account so they can use Red Hat software repositories. Start the lab on **workstation**, work through the tasks on each machine, then run the grader on **workstation**.\n\n**Objectives**\n\n- Register `workstation`\n- Register `servera`\n- Register `serverb`\n- Confirm BaseOS and AppStream on every VM",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 30,
   "steps": [
     {
       "id": "start",

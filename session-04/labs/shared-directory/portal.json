@@ -4,7 +4,7 @@
   "title": "Build a Shared Directory with setgid, Sticky Bit and ACLs",
   "instructions": "In this lab you will learn how to create a team directory where new files keep the team group, where users cannot delete each other's files, and where one extra user gets read-only access through an ACL. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create `/srv/devshare` owned by group `dev` with mode `2770`\n- Create `/srv/devshare/drop` with setgid and the sticky bit (mode `3770`)\n- Give `guest` read-only access to `/srv/devshare` with an ACL\n- Save the setuid files in `/usr/bin` in `~/suid.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 30,
   "steps": [
     {
       "id": "start",

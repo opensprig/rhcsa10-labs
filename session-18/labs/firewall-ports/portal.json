@@ -4,7 +4,7 @@
   "title": "Manage Network Security",
   "instructions": "In this lab you will learn how to publish a web site on a non-standard port on servera: allow the port in SELinux and in the firewall, then test it from workstation. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Try to start `httpd` and find out why it fails\n- Allow `httpd` to use TCP port `8082` in SELinux\n- Start `httpd` and enable it at boot\n- Open TCP port `8082` in the firewall permanently and reload\n- From workstation, test the site",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

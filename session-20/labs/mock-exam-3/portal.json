@@ -4,7 +4,7 @@
   "title": "Comprehensive Review: Mock Exam 3",
   "instructions": "In this third timed practice exam on servera you will practise accounts, the journal, a web server with SELinux and the firewall, logical volumes, archives, files, services and defaults. Take a snapshot of servera first, give yourself two hours, then run the grader on **workstation** to see your score.\n\n**Objectives**\n\n- Create the user `auditor` with UID `6100`, the shell `/sbin/nologin` and a password maximum age of `45` days\n- Make the systemd journal persistent\n- Serve `/exam3/site` on port `8083` with Apache\n- Create a logical volume `data` of `300 MiB` in the volume group `vgexam3` on the first extra disk, with XFS, mounted permanently on `/exam3/data`\n- Extend `data` to `450 MiB`, including its file system\n- Create the compressed archive `/exam3/backup.tar.gz` with the content of `/etc/ssh`\n- Save the list of files owned by `student` in `/home/student` in `/exam3/student-files.txt`\n- Turn the SELinux boolean `httpd_can_network_connect_db` on permanently\n- Make `exam3.example.com` resolve to `10.30.30.30`\n- Start `sleep 7777` in the background as root with niceness `5`\n- Create the service `exam3.service` that runs `/usr/bin/sleep 100000`, enabled and running\n- Make `umask 027` the default for all users through `/etc/profile.d/exam3.sh`",
   "snapshot_first": true,
-  "duration_minutes": null,
+  "duration_minutes": 120,
   "steps": [
     {
       "id": "start",

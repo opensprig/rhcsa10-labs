@@ -4,7 +4,7 @@
   "title": "Control Access to Files",
   "instructions": "In this lab you will learn how to set up a shared project directory with correct owners, group inheritance, default permissions and a sticky shared directory on servera. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Add `pat` and `sam` to the group `project`\n- Create `/srv/project`: owner `root`, group `project`, mode `2770`\n- Create `/srv/project/notes.txt` with group `project` and mode `640`\n- Create `/srv/project/run.sh` owned by `root:project` with mode `750`\n- Create `/srv/shared` where everyone can write but only owners can delete (mode `1777`)\n- Set `umask 027` for `sam` in his `~/.bashrc`\n- Check inheritance as `pat`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 45,
   "steps": [
     {
       "id": "start",

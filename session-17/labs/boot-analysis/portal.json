@@ -4,7 +4,7 @@
   "title": "Measure Boot Time and Find Slow Units",
   "instructions": "In this lab you will learn how to measure how long the system takes to boot, find the chain of units that held it up, save a boot chart and disable an unneeded slow service. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Save the boot time in `~/boot-time.txt`\n- Save the critical chain in `~/chain.txt`\n- Create a boot chart in `~/boot.svg`\n- Disable `labslow.service` so it no longer runs at boot",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 30,
   "steps": [
     {
       "id": "start",

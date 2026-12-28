@@ -4,7 +4,7 @@
   "title": "Write a Service Unit and a Drop-in Override",
   "instructions": "In this lab you will learn how to write your own systemd service unit, start and enable it, add a drop-in file that makes it restart automatically, and test that restart. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create `/etc/systemd/system/labhello.service` for `/usr/local/bin/labhello.sh`\n- Reload systemd and start `labhello.service`\n- Enable `labhello.service` for the next boot\n- Add a drop-in file that sets `Restart=always` and `RestartSec=2`\n- Kill the main process and watch systemd restart it\n- Save the full unit, including the drop-in, in `~/labhello-unit.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

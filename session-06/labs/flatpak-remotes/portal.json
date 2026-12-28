@@ -4,7 +4,7 @@
   "title": "Manage Flatpak Remotes and Search for Applications",
   "instructions": "In this lab you will learn how to add a Flatpak remote for the whole system and another for one user, search for applications, read the remote settings, disable a system remote and delete a user remote. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Add the `flathub` remote for the whole system\n- Add a user remote named `flathub-user` as `student`\n- Search for `calculator` applications and save the result in `~/search.txt`\n- Save the name, URL and options of every remote in `~/remotes.txt`\n- Disable the system remote `flathub`\n- Delete the user remote `flathub-user`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

@@ -4,7 +4,7 @@
   "title": "Mount by UUID and Release a Busy File System",
   "instructions": "In this lab you will learn how to attach a disk image, read its UUID, mount it by UUID, write to it, and then free a file system that cannot be unmounted because a process is using it. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Attach `/var/lib/lab-data.img` as a loop device\n- Save the UUID of the `LABDATA` file system in `~/data-uuid.txt`\n- Mount the file system by UUID on `/mnt/labdata`\n- Create `/mnt/labdata/notes.txt` with the text `mounted`\n- Find which process keeps `/mnt/oldusb` busy and save its PID in `~/busy.txt`\n- Stop that process and unmount `/mnt/oldusb`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

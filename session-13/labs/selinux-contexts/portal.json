@@ -4,7 +4,7 @@
   "title": "Control SELinux File Contexts",
   "instructions": "In this lab you will learn how to check the SELinux mode, record file labels and give a new directory the correct default label on servera. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Show the current SELinux mode and the mode set in the config file\n- Look at the label of `/web/index.html`\n- Add a default rule so `/web` and everything below it is labeled `httpd_sys_content_t`\n- Apply the rule to the existing files\n- Save the new label of `/web/index.html` in `~/context.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

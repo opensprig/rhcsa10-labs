@@ -4,7 +4,7 @@
   "title": "Check and Configure Time Synchronization with chrony",
   "instructions": "In this lab you will learn how to read the time and synchronization state, change the chrony settings for stepping the clock and for acting as a server, and read the chrony status commands. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Save the output of `timedatectl` in `~/timedate.txt`\n- Save the output of `chronyc tracking` in `~/tracking.txt`\n- Save the output of `chronyc sources -v` in `~/sources.txt`\n- Let `chronyd` step the clock in the first 3 updates if it is off by more than 1 second (`makestep 1.0 3`)\n- Let this server serve time to `172.25.250.0/24`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

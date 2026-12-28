@@ -4,7 +4,7 @@
   "title": "Check and Change SELinux Modes",
   "instructions": "In this lab you will learn how to read the SELinux state, switch the running mode with setenforce, look at the labels of users and processes and confirm that the permanent mode in the config file stays enforcing. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Save the output of `sestatus` in `~/sestatus.txt`\n- Switch to permissive mode, save the output of `getenforce` in `~/mode-permissive.txt`, then switch back to enforcing\n- Make sure the permanent mode in `/etc/selinux/config` is enforcing\n- Save the SELinux context of your own user in `~/user-label.txt`\n- Save the context of the `sshd` process in `~/sshd-label.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

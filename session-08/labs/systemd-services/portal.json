@@ -4,7 +4,7 @@
   "title": "Control Services and Daemons",
   "instructions": "In this lab you will learn how to start and enable a service, install and enable a web server, stop and disable an unwanted service and mask another so it cannot be started on servera. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Start `labping` now and enable it at boot\n- Install `httpd`, then start it and enable it at boot\n- Stop `labold` and disable it at boot\n- Mask `labmasked` so nothing can start it\n- Restart `httpd` and check its status",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

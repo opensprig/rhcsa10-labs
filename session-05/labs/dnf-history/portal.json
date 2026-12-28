@@ -4,7 +4,7 @@
   "title": "Install, Update and Undo Changes with DNF",
   "instructions": "In this lab you will learn how to find which package provides a command, install packages, use the transaction history to undo a change, install a package from a downloaded file and list the repositories. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Find the package that provides `/usr/sbin/semanage` and save its name in `~/semanage-pkg.txt`\n- Install `zip` and `unzip` with one `dnf` command\n- Find the transaction ID that installed `zip` and save it in `~/zip-txn.txt`\n- Undo that transaction\n- Install the `tree` package from the file in `~/rpms`\n- List all repositories in `~/repos.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

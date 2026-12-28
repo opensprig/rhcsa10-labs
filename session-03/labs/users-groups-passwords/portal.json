@@ -4,7 +4,7 @@
   "title": "Manage Local Users and Groups",
   "instructions": "In this lab you will learn how to create groups and users, control group membership, set passwords and apply password aging rules on servera. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create the groups `developers` (GID `30000`) and `ops`\n- Create `alice` with primary group `developers`\n- Create `bob` with supplementary group `developers`\n- Create `dave` and add him to `ops`\n- Set the password of `alice` and `bob` to `redhat123`\n- Set the maximum password age of `alice` to `90` days with a warning of `7` days\n- Force `bob` to change his password at next login\n- Make the account of `dave` expire on `2030-01-01`\n- Delete the group `temp-team`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 55,
   "steps": [
     {
       "id": "start",

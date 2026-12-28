@@ -4,7 +4,7 @@
   "title": "Create Links Between Files",
   "instructions": "In this lab you will learn how to create a hard link and a symbolic link to the same file on servera, then see how each behaves when the original is changed, deleted or replaced. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create the directory `~/backup`\n- Create the hard link `~/backup/report.hard`\n- Create the symbolic link `~/backup/report.sym`\n- Append `Reviewed` through the hard link and read all names\n- Compare inode numbers and link counts\n- Delete the original and read both links\n- Create a new original and read both links again",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

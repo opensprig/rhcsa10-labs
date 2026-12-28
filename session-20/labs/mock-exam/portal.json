@@ -4,7 +4,7 @@
   "title": "Comprehensive Review: Mock Exam",
   "instructions": "In this timed practice exam on servera you will practise users, permissions, software, services, the firewall, SELinux, scheduling, time, name resolution and logical volumes. Take a snapshot of servera first, give yourself two hours, then run the grader on **workstation** to see your score.\n\n**Objectives**\n\n- Create the user `examuser` with UID `4000` and the password `redhat123`\n- Create the group `examteam` and make `examuser` a member\n- Create `/exam/data` owned by `root:examteam` with mode `2770`\n- Install the packages `tree` and `rsync`\n- Start `httpd` and enable it at boot\n- Allow the `http` service in the firewall permanently\n- Label `/exam/web` and its content `httpd_sys_content_t` permanently\n- Schedule a daily job at `04:00` for `examuser` that runs `date >> /tmp/exam-date.log`\n- Set the time zone to `Asia/Riyadh`\n- Make `intranet.example.com` resolve to `10.20.30.40`\n- Create a `200 MB` logical volume `lvexam` in the volume group `vgexam` on `/dev/sdb`, with XFS, mounted permanently on `/exam/lv`",
   "snapshot_first": true,
-  "duration_minutes": null,
+  "duration_minutes": 120,
   "steps": [
     {
       "id": "start",

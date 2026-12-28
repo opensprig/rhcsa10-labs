@@ -4,7 +4,7 @@
   "title": "Check Host Names and Name Resolution",
   "instructions": "In this lab you will learn how to add a local name to `/etc/hosts`, find out in what order names are resolved, read the resolver settings, set a pretty host name and resolve names with getent. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Add the name `labweb.example.com` (alias `labweb`) for `10.99.0.50` to `/etc/hosts`\n- Save the hosts line of `/etc/nsswitch.conf` in `~/nss.txt`\n- Save the DNS servers in use in `~/resolv.txt`\n- Set the pretty host name to `Lab Server A`\n- Save the IP address of `servera` in `~/servera-ip.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

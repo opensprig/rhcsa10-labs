@@ -4,7 +4,7 @@
   "title": "Manage Files with Command-line Tools",
   "instructions": "In this lab you will learn how to build a small media workspace on servera and practise creating, copying, moving, renaming and deleting files and directories. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create `media` with `music`, `pictures`, `videos` and `archive`\n- Create `track01-04.mp3` and `img01-03.png` with `touch`\n- Copy `img01.png` into `media/archive`\n- Move `track04.mp3` into `media/archive`\n- Copy `media/music` to `media/archive/music-backup`\n- Rename `img03.png` to `cover.png`\n- Delete `~/obsolete-notes.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

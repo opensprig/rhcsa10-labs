@@ -4,7 +4,7 @@
   "title": "Configure a Static Connection with nmcli",
   "instructions": "In this lab you will learn how to create a network connection with a static address using nmcli, add DNS settings and a second address, bring it up and read its configuration. The lab uses a dummy network device, so the real network of servera is not changed. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create the connection `labdummy` on the `dummy` interface `dummy0` with address `10.99.0.10/24`\n- Set the DNS server `10.99.0.53` and the search domain `lab.example.com`\n- Add a second address `10.99.0.11/24`\n- Activate `labdummy` and check the address on `dummy0`\n- Turn off automatic start for `labdummy`\n- Save the IPv4 settings of the profile in `~/nm-show.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

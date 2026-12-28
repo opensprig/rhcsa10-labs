@@ -4,7 +4,7 @@
   "title": "Manage Local User Accounts",
   "instructions": "In this lab you will learn how to create, change, lock and delete local user accounts on servera, and learn to read the account details stored on the system. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create `maria`: UID `3001`, comment `Maria Lopez`, shell `/bin/bash`\n- Create the system account `svc-backup` with `/sbin/nologin`\n- Change `tom`: comment `Tom Baker`, shell `/bin/sh`\n- Lock the account of `tom`\n- Delete `temp1` together with its home directory\n- Name the seven fields of the `maria` line in `/etc/passwd`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

@@ -4,7 +4,7 @@
   "title": "Inspect Boot Targets and Change the GRUB Menu Timeout",
   "instructions": "In this lab you will learn how to read the default target and the list of targets, look at what a target depends on, change the GRUB menu timeout and regenerate the configuration, and read the default kernel entry. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Save the default target in `~/default-target.txt`\n- Save the list of loaded targets in `~/targets.txt`\n- Save the first `20` dependencies of `multi-user.target` in `~/deps.txt`\n- Set `GRUB_TIMEOUT=10` and regenerate the GRUB configuration\n- Save the default boot entry in `~/grubby.txt`",
   "snapshot_first": true,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

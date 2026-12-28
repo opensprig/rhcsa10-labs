@@ -4,7 +4,7 @@
   "title": "Manage SELinux Booleans",
   "instructions": "In this lab you will learn how to list SELinux booleans, change one for the running system only, change another permanently and tell the two apart with semanage. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Save the httpd booleans in `~/httpd-bools.txt`\n- Turn `httpd_can_network_connect` on permanently\n- Turn `ftpd_anon_write` on for the running system only\n- Turn `httpd_enable_cgi` off permanently\n- Save the booleans you changed locally in `~/bools-local.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

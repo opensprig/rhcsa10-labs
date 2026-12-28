@@ -4,7 +4,7 @@
   "title": "Interpret and Manage Syslog Events",
   "instructions": "In this lab you will learn how to send log messages, find them in the journal, create an rsyslog rule that writes to its own file and collect recent errors on servera. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Send the message `lab-start-ok` with the tag `labtag`\n- Find that message in the journal and save the result in `~/journal-find.txt`\n- Create an rsyslog rule that writes `local5` messages to `/var/log/lab5.log`\n- Send `hello lab5` with facility `local5` and read it in the new file\n- Save all error-level messages of this boot to `~/errors.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

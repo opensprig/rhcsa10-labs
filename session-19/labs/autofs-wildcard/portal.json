@@ -4,7 +4,7 @@
   "title": "Automount Home Directories with a Wildcard Map",
   "instructions": "In this lab you will learn how to use one autofs map with a wildcard so that every subdirectory of an NFS export is mounted on demand. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create the master map `/etc/auto.master.d/homes.autofs` for `/remote`\n- Create `/etc/auto.homes` with a wildcard entry for `serverb:/export/homes`\n- Enable and start `autofs`\n- Read `/remote/user1/hello.txt` and save it in `~/user1.txt`\n- Read `/remote/user2/hello.txt` and save it in `~/user2.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

@@ -4,7 +4,7 @@
   "title": "Create and Manage Swap Space on a File",
   "instructions": "In this lab you will learn how to create a swap file, set safe permissions, format it as swap, activate it with a priority, make it permanent and read the swap status. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create the file `/swapfile` of `256 MiB`\n- Set the permissions of `/swapfile` to `600` and make it swap\n- Activate `/swapfile` with priority `10`\n- Make it permanent in `/etc/fstab`\n- Save the swap status in `~/swap.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

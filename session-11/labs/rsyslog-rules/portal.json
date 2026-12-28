@@ -4,7 +4,7 @@
   "title": "Route Messages with rsyslog and Rotate the Log",
   "instructions": "In this lab you will learn how to write rsyslog rules that send messages of one facility to different files by priority, test them with logger, and set up log rotation for the new file. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Write all `local6` messages to `/var/log/lab6.log`\n- Also write `local6` messages of priority `err` and worse to `/var/log/lab6-err.log`\n- Send one `local6.info` and one `local6.err` message with `logger`\n- Create `/etc/logrotate.d/lab6` to rotate `lab6.log` weekly and keep 4 copies",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 30,
   "steps": [
     {
       "id": "start",

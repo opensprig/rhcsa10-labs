@@ -4,7 +4,7 @@
   "title": "Analyze and Store Logs",
   "instructions": "In this lab you will learn how to make the system journal persistent, set the time zone and configure time synchronisation with chrony on servera. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Make the journal persistent\n- Limit the journal to `200M` with `SystemMaxUse`\n- Set the time zone to `Asia/Riyadh`\n- Add the NTP server `172.25.250.9` with `iburst` to `/etc/chrony.conf`\n- Turn on NTP, restart `chronyd` and enable it at boot",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

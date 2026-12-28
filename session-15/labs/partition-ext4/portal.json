@@ -4,7 +4,7 @@
   "title": "Create a Partition and an ext4 File System with a Label",
   "instructions": "In this lab you will learn how to partition the second lab disk with parted, create an ext4 file system with a label, mount it permanently by label, read the usage and check the file system. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create a GPT partition table and one partition of `400 MiB` on `/dev/sdc`\n- Create an ext4 file system with the label `DATA2` on the partition\n- Mount it on `/data2` by label, permanently\n- Save the usage of `/data2` in `~/df.txt`\n- Check the unmounted file system with `e2fsck` and save the result in `~/fsck.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

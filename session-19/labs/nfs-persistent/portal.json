@@ -4,7 +4,7 @@
   "title": "Mount an NFS Share Permanently with /etc/fstab",
   "instructions": "In this lab you will learn how to mount the NFS export of serverb on servera at boot using `/etc/fstab`, test it with mount -a and read a file from the share. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create the mount point `/mnt/nfsdata`\n- Add the NFS mount of `serverb:/export/data` to `/etc/fstab`\n- Mount it with `mount -a`\n- Save the content of `readme.txt` from the share in `~/nfs-readme.txt`\n- Save the `mount` output line of the share in `~/nfs-mount.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

@@ -4,7 +4,7 @@
   "title": "Manage Basic Storage",
   "instructions": "In this lab you will learn how to partition the extra disk on servera, create and mount an XFS file system permanently and add swap space. The disk is normally `/dev/sdb`. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Find the empty disk\n- Create a GPT label, a `500 MiB` partition and a `256 MiB` swap partition\n- Create an XFS file system on the first partition\n- Mount it on `/data` permanently using its UUID\n- Create swap on the second partition, activate it and make it permanent",
   "snapshot_first": true,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

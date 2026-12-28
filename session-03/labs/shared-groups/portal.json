@@ -4,7 +4,7 @@
   "title": "Share Files Through Group Membership",
   "instructions": "In this lab you will learn how to create groups, add users as supplementary members, change a primary group, rename and delete groups, and use a group to share a directory. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create the groups `sales` (GID `40001`) and `support`\n- Add `anna` and `omar` to `sales` as supplementary members\n- Make `support` the primary group of `kate`\n- Create `/srv/sales` owned by group `sales` with mode `770`\n- Rename the group `support` to `helpdesk`\n- Delete the unused group `oldteam`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

@@ -4,7 +4,7 @@
   "title": "Use systemd Timers and Temporary File Rules",
   "instructions": "In this lab you will learn how to run a script from a systemd timer, list the timers and use a tmpfiles.d rule to create and clean a directory. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create `/etc/systemd/system/labtick.service` that runs `labtick.sh` once\n- Create `/etc/systemd/system/labtick.timer` that runs it every 2 minutes\n- Reload systemd, then enable and start `labtick.timer`\n- Save the timer list for labtick in `~/timers.txt`\n- Create a `tmpfiles.d` rule for `/run/labtmp` (mode `0750`, owner `student`, cleaned after 1 day)",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",

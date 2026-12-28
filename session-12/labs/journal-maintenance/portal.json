@@ -4,7 +4,7 @@
   "title": "Read and Maintain the Journal",
   "instructions": "In this lab you will learn how to check how much space the journal uses, list the boots it contains, shrink it, let a normal user read it and save recent messages. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Save the disk space used by the journal in `~/disk-usage.txt`\n- Save the list of boots in `~/boots.txt`\n- Shrink the archived journal to `100M` and save the result in `~/vacuum.txt`\n- Let `student` read the whole journal without `sudo`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 30,
   "steps": [
     {
       "id": "start",

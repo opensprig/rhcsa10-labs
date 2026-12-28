@@ -4,7 +4,7 @@
   "title": "Control Password Aging and Account Expiry",
   "instructions": "In this lab you will learn how to set password aging limits for individual users, force a password change at the next login, change the defaults for new users and set an account expiry date. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Give `ravi` a minimum of `2` days, a maximum of `60` days and a warning of `10` days\n- Force `lena` to change her password at the next login\n- Set the account of `ravi` to expire on `2031-06-30`\n- Change the defaults for new users: maximum `90` days, minimum `1` day\n- Create the user `newhire` and check that it received the new defaults\n- Save the aging details of `ravi` in `~/ravi-aging.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

@@ -4,7 +4,7 @@
   "title": "Comprehensive Review: Mock Exam 2",
   "instructions": "In this second timed practice exam on servera you will practise users, sudo, software, time, partitions, swap, cron, SELinux, the firewall and name resolution. Take a snapshot of servera first, give yourself two hours, then run the grader on **workstation** to see your score.\n\n**Objectives**\n\n- Create the group `devs` (GID `6000`) and the users `dev1` (UID `5001`) and `dev2` (UID `5002`), both in `devs`, password `redhat123`\n- Create `/exam2/shared` owned by `root:devs` with mode `2770`\n- Let the members of `devs` run `systemctl restart httpd` with `sudo` without a password, and nothing else\n- Install the packages `tmux` and `lsof`\n- Set the time zone to `Europe/London` and use `172.25.250.9` as a time server\n- Create a `300 MiB` partition on the first extra disk, format it `ext4` with the label `EXAM2` and mount it on `/exam2/part` permanently by UUID\n- Create a `256 MiB` swap file `/swapfile-exam` that is active now and at boot\n- Schedule a job for `dev1`: every 15 minutes run `logger exam2`\n- Turn the SELinux boolean `httpd_can_sendmail` on permanently\n- Open `8081/tcp` and the service `ntp` permanently in the firewall\n- Make `files.example.com` resolve to `10.20.40.50`\n- Start `sleep 9999` in the background as root with niceness `8`",
   "snapshot_first": true,
-  "duration_minutes": null,
+  "duration_minutes": 120,
   "steps": [
     {
       "id": "start",

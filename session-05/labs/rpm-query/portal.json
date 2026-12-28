@@ -4,7 +4,7 @@
   "title": "Query and Verify Packages with rpm",
   "instructions": "In this lab you will learn how to use the rpm command to find which package owns a file, list a package's configuration files, read package details, verify an installed package against its files and inspect an RPM file before installing it. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Find the package that owns `/usr/bin/passwd` and save it in `~/pkg-owner.txt`\n- List the configuration files of `openssh-server` in `~/sshd-files.txt`\n- Save the version of the installed `bash` package in `~/bash-version.txt`\n- Verify the `logrotate` package and save the output in `~/verify.txt`\n- Remove the lab edit from `/etc/logrotate.conf`\n- List the files inside the `tree` package file in `~/tree-files.txt`\n- Check the signature of the `tree` package file in `~/tree-check.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 45,
   "steps": [
     {
       "id": "start",

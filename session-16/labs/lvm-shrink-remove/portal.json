@@ -4,7 +4,7 @@
   "title": "Shrink, Rename and Remove Logical Volumes",
   "instructions": "In this lab you will learn how to build a small LVM setup on the second disk with an ext4 volume, shrink the volume together with its file system, rename another volume and review the result. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create the volume group `vgtmp` on `/dev/sdc`\n- Create the logical volumes `lvdata` (`400 MiB`) and `lvold` (`100 MiB`)\n- Create an ext4 file system on `lvdata` and mount it on `/lvtmp`\n- Shrink `lvdata` to `250 MiB` together with its file system\n- Rename `lvold` to `lvarchive`\n- Save the logical volume list in `~/lvs.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 40,
   "steps": [
     {
       "id": "start",

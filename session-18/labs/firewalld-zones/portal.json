@@ -4,7 +4,7 @@
   "title": "Create a firewalld Zone with Services, Ports and a Source",
   "instructions": "In this lab you will learn how to create a new firewalld zone, add services and a port to it, bind a network source to it and read the result. All changes are permanent and the zone is not used by the real network interface, so connections to servera are not affected. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create the permanent zone `labzone` and reload\n- Allow the services `http` and `https` in `labzone` permanently\n- Allow the port `9090/tcp` in `labzone` permanently\n- Bind the source `10.99.0.0/24` to `labzone`\n- Reload the firewall and save the zone in `~/labzone.txt`",
   "snapshot_first": false,
-  "duration_minutes": null,
+  "duration_minutes": 35,
   "steps": [
     {
       "id": "start",
