@@ -2,66 +2,67 @@
   "format": 1,
   "key": "file-permissions",
   "title": "Control Access to Files",
-  "instructions": "Set up a shared project directory with correct owners, group inheritance, default permissions and a sticky shared directory on servera. Start the lab on workstation, complete the tasks, then run the grader on workstation to check the result.",
+  "instructions": "In this lab you will learn how to set up a shared project directory with correct owners, group inheritance, default permissions and a sticky shared directory on servera. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Add `pat` and `sam` to the group `project`\n- Create `/srv/project`: owner `root`, group `project`, mode `2770`\n- Create `/srv/project/notes.txt` with group `project` and mode `640`\n- Create `/srv/project/run.sh` owned by `root:project` with mode `750`\n- Create `/srv/shared` where everyone can write but only owners can delete (mode `1777`)\n- Set `umask 027` for `sam` in his `~/.bashrc`\n- Check inheritance as `pat`",
   "snapshot_first": false,
   "duration_minutes": null,
   "steps": [
     {
       "id": "start",
-      "title": "Start the lab and log in to servera",
-      "details": "Setup creates the group project and the users pat and sam.",
+      "title": "Start the lab with `oslab start file-permissions` and log in to `servera`",
+      "details": "- Run the start command on **workstation**, then connect with `ssh servera` or the Console.\n- Setup creates the group project and the users pat and sam.",
       "hint": "Start on workstation, then ssh.",
       "solution": "oslab start file-permissions\nssh servera"
     },
     {
       "id": "members",
-      "title": "Add pat and sam to the group project",
+      "title": "Add `pat` and `sam` to the group `project`",
       "hint": "usermod -aG.",
       "solution": "sudo usermod -aG project pat\nsudo usermod -aG project sam"
     },
     {
       "id": "dir",
-      "title": "Create /srv/project: owner root, group project, mode 2770",
-      "details": "New files must inherit the group project.",
+      "title": "Create `/srv/project`: owner `root`, group `project`, mode `2770`",
+      "details": "- New files must inherit the group project.",
       "hint": "mkdir, chown, then chmod with the setgid bit.",
       "solution": "sudo mkdir /srv/project\nsudo chown root:project /srv/project\nsudo chmod 2770 /srv/project"
     },
     {
       "id": "notes",
-      "title": "Create /srv/project/notes.txt with group project and mode 640",
+      "title": "Create `/srv/project/notes.txt` with group `project` and mode `640`",
       "hint": "touch, chgrp, chmod.",
       "solution": "sudo touch /srv/project/notes.txt\nsudo chgrp project /srv/project/notes.txt\nsudo chmod 640 /srv/project/notes.txt"
     },
     {
       "id": "script",
-      "title": "Create /srv/project/run.sh owned by root:project with mode 750",
+      "title": "Create `/srv/project/run.sh` owned by `root:project` with mode `750`",
       "hint": "chown and chmod 750.",
       "solution": "sudo touch /srv/project/run.sh\nsudo chown root:project /srv/project/run.sh\nsudo chmod 750 /srv/project/run.sh"
     },
     {
       "id": "shared",
-      "title": "Create /srv/shared where everyone can write but only owners delete",
+      "title": "Create `/srv/shared` where everyone can write but only owners can delete (mode `1777`)",
       "hint": "Mode 1777.",
       "solution": "sudo mkdir /srv/shared\nsudo chmod 1777 /srv/shared"
     },
     {
       "id": "umask",
-      "title": "Set umask 027 for sam in his ~/.bashrc",
+      "title": "Set `umask 027` for `sam` in his `~/.bashrc`",
       "hint": "Append a line to /home/sam/.bashrc.",
       "solution": "echo \"umask 027\" | sudo tee -a /home/sam/.bashrc"
     },
     {
       "id": "verify",
-      "title": "Check inheritance as pat",
-      "details": "Create a file as pat inside /srv/project and look at its group.",
+      "title": "Check inheritance as `pat`",
+      "details": "- Create a file as pat inside `/srv/project` and look at its group.",
       "hint": "sudo -u pat touch ...; ls -l.",
       "solution": "sudo -u pat touch /srv/project/pat.txt\nsudo ls -l /srv/project"
     },
     {
       "id": "grade",
-      "title": "Grade on workstation",
+      "title": "Run `oslab grade file-permissions` on workstation",
       "hint": "Run it on workstation.",
-      "solution": "oslab grade file-permissions"
+      "solution": "oslab grade file-permissions",
+      "details": "- You can also click the **Check** button on the portal.\n- Once all tasks pass, run `oslab finish file-permissions` or click **Finish lab**."
     }
   ]
 }

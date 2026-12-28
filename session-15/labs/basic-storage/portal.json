@@ -2,14 +2,14 @@
   "format": 1,
   "key": "basic-storage",
   "title": "Manage Basic Storage",
-  "instructions": "Partition the extra disk on servera, create and mount an XFS file system permanently and add swap space. The disk is normally /dev/sdb. Start the lab on workstation, complete the tasks, then run the grader on workstation.",
+  "instructions": "In this lab you will learn how to partition the extra disk on servera, create and mount an XFS file system permanently and add swap space. The disk is normally `/dev/sdb`. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Find the empty disk\n- Create a GPT label, a `500 MiB` partition and a `256 MiB` swap partition\n- Create an XFS file system on the first partition\n- Mount it on `/data` permanently using its UUID\n- Create swap on the second partition, activate it and make it permanent",
   "snapshot_first": true,
   "duration_minutes": null,
   "steps": [
     {
       "id": "start",
-      "title": "Start the lab and log in to servera",
-      "details": "The empty disk is /dev/sdb unless you changed LAB_DISK1.",
+      "title": "Start the lab with `oslab start basic-storage` and log in to `servera`",
+      "details": "- Run the start command on **workstation**, then connect with `ssh servera` or the Console.\n- The empty disk is `/dev/sdb` unless you changed LAB_DISK1.",
       "hint": "Start on workstation, then ssh.",
       "solution": "oslab start basic-storage\nssh servera"
     },
@@ -21,7 +21,7 @@
     },
     {
       "id": "parts",
-      "title": "Create a GPT label, a 500 MiB partition and a 256 MiB swap partition",
+      "title": "Create a GPT label, a `500 MiB` partition and a `256 MiB` swap partition",
       "hint": "parted mklabel gpt, then two mkpart commands.",
       "solution": "sudo parted /dev/sdb mklabel gpt\nsudo parted /dev/sdb mkpart data xfs 1MiB 501MiB\nsudo parted /dev/sdb mkpart swap linux-swap 501MiB 757MiB\nsudo udevadm settle\nlsblk /dev/sdb"
     },
@@ -33,8 +33,8 @@
     },
     {
       "id": "mount",
-      "title": "Mount it on /data permanently using its UUID",
-      "details": "Create /data, add the UUID line to /etc/fstab and test with mount -a.",
+      "title": "Mount it on `/data` permanently using its UUID",
+      "details": "- Create `/data`, add the UUID line to `/etc/fstab` and test with mount -a.",
       "hint": "blkid gives the UUID.",
       "solution": "sudo mkdir /data\nUUID=$(sudo blkid -s UUID -o value /dev/sdb1)\necho \"UUID=$UUID /data xfs defaults 0 0\" | sudo tee -a /etc/fstab\nsudo systemctl daemon-reload\nsudo mount -a\nfindmnt /data"
     },
@@ -46,9 +46,10 @@
     },
     {
       "id": "grade",
-      "title": "Grade on workstation",
+      "title": "Run `oslab grade basic-storage` on workstation",
       "hint": "Run it on workstation.",
-      "solution": "oslab grade basic-storage"
+      "solution": "oslab grade basic-storage",
+      "details": "- You can also click the **Check** button on the portal.\n- Once all tasks pass, run `oslab finish basic-storage` or click **Finish lab**."
     }
   ]
 }

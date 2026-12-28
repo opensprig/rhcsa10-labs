@@ -2,57 +2,59 @@
   "format": 1,
   "key": "lvm-storage",
   "title": "Manage Storage with Logical Volume Manager",
-  "instructions": "Build a volume group from two extra disks on servera, create and mount a logical volume permanently and grow it online. The disks are normally /dev/sdb and /dev/sdc. Start the lab on workstation, complete the tasks, then run the grader on workstation.",
+  "instructions": "In this lab you will learn how to build a volume group from two extra disks on servera, create and mount a logical volume permanently and grow it online. The disks are normally `/dev/sdb` and `/dev/sdc`. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create a physical volume on the first disk (`/dev/sdb`)\n- Create the volume group `vglab` on it\n- Create a `300 MB` logical volume `lvdata` in `vglab`\n- Format it with XFS and mount it on `/lvdata` permanently\n- Add the second disk (`/dev/sdc`) to `vglab`\n- Grow `lvdata` by `300 MB` together with its file system",
   "snapshot_first": true,
   "duration_minutes": null,
   "steps": [
     {
       "id": "start",
-      "title": "Start the lab and log in to servera",
+      "title": "Start the lab with `oslab start lvm-storage` and log in to `servera`",
       "hint": "Start on workstation, then ssh.",
-      "solution": "oslab start lvm-storage\nssh servera"
+      "solution": "oslab start lvm-storage\nssh servera",
+      "details": "- Run the start command on **workstation**, then connect with `ssh servera` or the Console."
     },
     {
       "id": "pv",
-      "title": "Create a physical volume on the first disk (/dev/sdb)",
+      "title": "Create a physical volume on the first disk (`/dev/sdb`)",
       "hint": "pvcreate.",
       "solution": "sudo pvcreate /dev/sdb"
     },
     {
       "id": "vg",
-      "title": "Create the volume group vglab on it",
+      "title": "Create the volume group `vglab` on it",
       "hint": "vgcreate.",
       "solution": "sudo vgcreate vglab /dev/sdb"
     },
     {
       "id": "lv",
-      "title": "Create a 300 MB logical volume lvdata in vglab",
+      "title": "Create a `300 MB` logical volume `lvdata` in `vglab`",
       "hint": "lvcreate -n and -L.",
       "solution": "sudo lvcreate -n lvdata -L 300M vglab"
     },
     {
       "id": "mount",
-      "title": "Format it with XFS and mount it on /lvdata permanently",
+      "title": "Format it with XFS and mount it on `/lvdata` permanently",
       "hint": "mkfs.xfs, mkdir, an fstab line with the LV path.",
       "solution": "sudo mkfs.xfs /dev/vglab/lvdata\nsudo mkdir /lvdata\necho \"/dev/vglab/lvdata /lvdata xfs defaults 0 0\" | sudo tee -a /etc/fstab\nsudo systemctl daemon-reload\nsudo mount -a\nfindmnt /lvdata"
     },
     {
       "id": "vgextend",
-      "title": "Add the second disk (/dev/sdc) to vglab",
+      "title": "Add the second disk (`/dev/sdc`) to `vglab`",
       "hint": "pvcreate, then vgextend.",
       "solution": "sudo pvcreate /dev/sdc\nsudo vgextend vglab /dev/sdc\nsudo vgs"
     },
     {
       "id": "extend",
-      "title": "Grow lvdata by 300 MB together with its file system",
+      "title": "Grow `lvdata` by `300 MB` together with its file system",
       "hint": "lvextend with -r.",
       "solution": "sudo lvextend -L +300M -r /dev/vglab/lvdata\ndf -h /lvdata"
     },
     {
       "id": "grade",
-      "title": "Grade on workstation",
+      "title": "Run `oslab grade lvm-storage` on workstation",
       "hint": "Run it on workstation.",
-      "solution": "oslab grade lvm-storage"
+      "solution": "oslab grade lvm-storage",
+      "details": "- You can also click the **Check** button on the portal.\n- Once all tasks pass, run `oslab finish lvm-storage` or click **Finish lab**."
     }
   ]
 }

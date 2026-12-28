@@ -2,31 +2,32 @@
   "format": 1,
   "key": "register-system",
   "title": "Register Systems for Red Hat Support",
-  "instructions": "Register your three lab machines (workstation, servera and serverb) with your free Red Hat Developer account so they can use Red Hat software repositories. Start the lab on workstation, work through the tasks on each machine, then run the grader on workstation to confirm all checks pass.",
+  "instructions": "In this lab you will learn how to register your three lab machines (workstation, servera and serverb) with your free Red Hat Developer account so they can use Red Hat software repositories. Start the lab on **workstation**, work through the tasks on each machine, then run the grader on **workstation**.\n\n**Objectives**\n\n- Register `workstation`\n- Register `servera`\n- Register `serverb`\n- Confirm BaseOS and AppStream on every VM",
   "snapshot_first": false,
   "duration_minutes": null,
   "steps": [
     {
       "id": "start",
-      "title": "Start the lab on workstation",
+      "title": "Start the lab with `oslab start register-system` on workstation",
       "hint": "Run it on workstation as student. It only checks that servera and serverb are reachable.",
-      "solution": "oslab start register-system"
+      "solution": "oslab start register-system",
+      "details": "- Run the start command on **workstation**."
     },
     {
       "id": "reg-workstation",
-      "title": "Register workstation",
+      "title": "Register `workstation`",
       "hint": "The tool is subscription-manager. It asks for your Red Hat Developer username and password.",
       "solution": "sudo subscription-manager register\nsudo subscription-manager identity"
     },
     {
       "id": "reg-servera",
-      "title": "Register servera",
+      "title": "Register `servera`",
       "hint": "Log in with ssh first, register there, then exit back to workstation.",
       "solution": "ssh servera\nsudo subscription-manager register\nsudo subscription-manager identity\nexit"
     },
     {
       "id": "reg-serverb",
-      "title": "Register serverb",
+      "title": "Register `serverb`",
       "hint": "Same steps as servera, on serverb.",
       "solution": "ssh serverb\nsudo subscription-manager register\nsudo subscription-manager identity\nexit"
     },
@@ -38,9 +39,10 @@
     },
     {
       "id": "grade",
-      "title": "Grade on workstation",
+      "title": "Run `oslab grade register-system` on workstation",
       "hint": "Run it on workstation. Fix any FAIL line and grade again.",
-      "solution": "oslab grade register-system"
+      "solution": "oslab grade register-system",
+      "details": "- You can also click the **Check** button on the portal.\n- Once all tasks pass, run `oslab finish register-system` or click **Finish lab**."
     }
   ]
 }

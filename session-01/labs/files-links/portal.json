@@ -2,37 +2,38 @@
   "format": 1,
   "key": "files-links",
   "title": "Create Links Between Files",
-  "instructions": "Create a hard link and a symbolic link to the same file on servera, then see how each behaves when the original is changed, deleted or replaced. Start the lab on workstation, do the tasks on servera, then press Check (or run oslab grade files-links on workstation) to see which steps are done.",
+  "instructions": "In this lab you will learn how to create a hard link and a symbolic link to the same file on servera, then see how each behaves when the original is changed, deleted or replaced. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Create the directory `~/backup`\n- Create the hard link `~/backup/report.hard`\n- Create the symbolic link `~/backup/report.sym`\n- Append `Reviewed` through the hard link and read all names\n- Compare inode numbers and link counts\n- Delete the original and read both links\n- Create a new original and read both links again",
   "snapshot_first": false,
   "duration_minutes": null,
   "steps": [
     {
       "id": "start",
-      "title": "Start the lab and log in to servera",
+      "title": "Start the lab with `oslab start files-links` and log in to `servera`",
       "hint": "Start the lab on workstation, then ssh to servera.",
-      "solution": "oslab start files-links\nssh servera"
+      "solution": "oslab start files-links\nssh servera",
+      "details": "- Run the start command on **workstation**, then connect with `ssh servera` or the Console."
     },
     {
       "id": "backup-dir",
-      "title": "Create the directory ~/backup",
+      "title": "Create the directory `~/backup`",
       "hint": "A plain mkdir is enough.",
       "solution": "mkdir ~/backup"
     },
     {
       "id": "hard",
-      "title": "Create the hard link ~/backup/report.hard",
+      "title": "Create the hard link `~/backup/report.hard`",
       "hint": "ln without options makes a hard link. Give the source first, then the new name.",
       "solution": "ln ~/docs/report.txt ~/backup/report.hard"
     },
     {
       "id": "sym",
-      "title": "Create the symbolic link ~/backup/report.sym",
+      "title": "Create the symbolic link `~/backup/report.sym`",
       "hint": "ln needs the option for symbolic links. Use the absolute path of the target.",
       "solution": "ln -s /home/student/docs/report.txt ~/backup/report.sym"
     },
     {
       "id": "append",
-      "title": "Append Reviewed through the hard link and read all names",
+      "title": "Append `Reviewed` through the hard link and read all names",
       "hint": "Append with >>. Think about which names point to the same data.",
       "solution": "echo Reviewed >> ~/backup/report.hard\ncat ~/docs/report.txt ~/backup/report.sym"
     },

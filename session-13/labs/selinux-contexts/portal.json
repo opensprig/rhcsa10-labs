@@ -2,14 +2,14 @@
   "format": 1,
   "key": "selinux-contexts",
   "title": "Control SELinux File Contexts",
-  "instructions": "Check the SELinux mode, record file labels and give a new directory the correct default label on servera. Start the lab on workstation, complete the tasks, then run the grader on workstation.",
+  "instructions": "In this lab you will learn how to check the SELinux mode, record file labels and give a new directory the correct default label on servera. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Show the current SELinux mode and the mode set in the config file\n- Look at the label of `/web/index.html`\n- Add a default rule so `/web` and everything below it is labeled `httpd_sys_content_t`\n- Apply the rule to the existing files\n- Save the new label of `/web/index.html` in `~/context.txt`",
   "snapshot_first": false,
   "duration_minutes": null,
   "steps": [
     {
       "id": "start",
-      "title": "Start the lab and log in to servera",
-      "details": "Setup creates /web/index.html with the default label.",
+      "title": "Start the lab with `oslab start selinux-contexts` and log in to `servera`",
+      "details": "- Run the start command on **workstation**, then connect with `ssh servera` or the Console.\n- Setup creates `/web/index.html` with the default label.",
       "hint": "Start on workstation, then ssh.",
       "solution": "oslab start selinux-contexts\nssh servera"
     },
@@ -21,13 +21,13 @@
     },
     {
       "id": "before",
-      "title": "Look at the label of /web/index.html",
+      "title": "Look at the label of `/web/index.html`",
       "hint": "ls -Z.",
       "solution": "ls -Zd /web /web/index.html"
     },
     {
       "id": "rule",
-      "title": "Add a default rule so /web and everything below it is labeled httpd_sys_content_t",
+      "title": "Add a default rule so `/web` and everything below it is labeled `httpd_sys_content_t`",
       "hint": "semanage fcontext -a -t. The path needs a regex like (/.*)?.",
       "solution": "sudo semanage fcontext -a -t httpd_sys_content_t \"/web(/.*)?\""
     },
@@ -39,15 +39,16 @@
     },
     {
       "id": "after",
-      "title": "Save the new label of /web/index.html in ~/context.txt",
+      "title": "Save the new label of `/web/index.html` in `~/context.txt`",
       "hint": "ls -Z, then redirect.",
       "solution": "ls -Z /web/index.html > ~/context.txt\ncat ~/context.txt"
     },
     {
       "id": "grade",
-      "title": "Grade on workstation",
+      "title": "Run `oslab grade selinux-contexts` on workstation",
       "hint": "Run it on workstation.",
-      "solution": "oslab grade selinux-contexts"
+      "solution": "oslab grade selinux-contexts",
+      "details": "- You can also click the **Check** button on the portal.\n- Once all tasks pass, run `oslab finish selinux-contexts` or click **Finish lab**."
     }
   ]
 }

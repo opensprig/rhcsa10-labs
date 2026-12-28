@@ -2,52 +2,54 @@
   "format": 1,
   "key": "rsyslog-journal",
   "title": "Interpret and Manage Syslog Events",
-  "instructions": "Send log messages, find them in the journal, create an rsyslog rule that writes to its own file and collect recent errors on servera. Start the lab on workstation, complete the tasks, then run the grader on workstation.",
+  "instructions": "In this lab you will learn how to send log messages, find them in the journal, create an rsyslog rule that writes to its own file and collect recent errors on servera. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Send the message `lab-start-ok` with the tag `labtag`\n- Find that message in the journal and save the result in `~/journal-find.txt`\n- Create an rsyslog rule that writes `local5` messages to `/var/log/lab5.log`\n- Send `hello lab5` with facility `local5` and read it in the new file\n- Save all error-level messages of this boot to `~/errors.txt`",
   "snapshot_first": false,
   "duration_minutes": null,
   "steps": [
     {
       "id": "start",
-      "title": "Start the lab and log in to servera",
+      "title": "Start the lab with `oslab start rsyslog-journal` and log in to `servera`",
       "hint": "Start on workstation, then ssh.",
-      "solution": "oslab start rsyslog-journal\nssh servera"
+      "solution": "oslab start rsyslog-journal\nssh servera",
+      "details": "- Run the start command on **workstation**, then connect with `ssh servera` or the Console."
     },
     {
       "id": "logger",
-      "title": "Send the message lab-start-ok with the tag labtag",
+      "title": "Send the message `lab-start-ok` with the tag `labtag`",
       "hint": "logger -t.",
       "solution": "logger -t labtag \"lab-start-ok\""
     },
     {
       "id": "find",
-      "title": "Find that message in the journal and save the result in ~/journal-find.txt",
+      "title": "Find that message in the journal and save the result in `~/journal-find.txt`",
       "hint": "journalctl -t, then redirect.",
       "solution": "journalctl -t labtag > ~/journal-find.txt\ncat ~/journal-find.txt"
     },
     {
       "id": "rule",
-      "title": "Create an rsyslog rule that writes local5 messages to /var/log/lab5.log",
-      "details": "Put the rule in /etc/rsyslog.d/lab.conf and restart rsyslog.",
+      "title": "Create an rsyslog rule that writes `local5` messages to `/var/log/lab5.log`",
+      "details": "- Put the rule in `/etc/rsyslog.d/lab.conf` and restart rsyslog.",
       "hint": "facility.priority then a file path.",
       "solution": "echo \"local5.*    /var/log/lab5.log\" | sudo tee /etc/rsyslog.d/lab.conf\nsudo systemctl restart rsyslog"
     },
     {
       "id": "test",
-      "title": "Send hello lab5 with facility local5 and read it in the new file",
+      "title": "Send `hello lab5` with facility `local5` and read it in the new file",
       "hint": "logger -p local5.info.",
       "solution": "logger -p local5.info \"hello lab5\"\nsudo tail /var/log/lab5.log"
     },
     {
       "id": "errors",
-      "title": "Save all error-level messages of this boot to ~/errors.txt",
+      "title": "Save all error-level messages of this boot to `~/errors.txt`",
       "hint": "journalctl -b -p err.",
       "solution": "sudo journalctl -b -p err > ~/errors.txt"
     },
     {
       "id": "grade",
-      "title": "Grade on workstation",
+      "title": "Run `oslab grade rsyslog-journal` on workstation",
       "hint": "Run it on workstation.",
-      "solution": "oslab grade rsyslog-journal"
+      "solution": "oslab grade rsyslog-journal",
+      "details": "- You can also click the **Check** button on the portal.\n- Once all tasks pass, run `oslab finish rsyslog-journal` or click **Finish lab**."
     }
   ]
 }

@@ -2,53 +2,54 @@
   "format": 1,
   "key": "firewall-ports",
   "title": "Manage Network Security",
-  "instructions": "Publish a web site on a non-standard port on servera: allow the port in SELinux and in the firewall, then test it from workstation. Start the lab on workstation, complete the tasks, then run the grader on workstation.",
+  "instructions": "In this lab you will learn how to publish a web site on a non-standard port on servera: allow the port in SELinux and in the firewall, then test it from workstation. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Try to start `httpd` and find out why it fails\n- Allow `httpd` to use TCP port `8082` in SELinux\n- Start `httpd` and enable it at boot\n- Open TCP port `8082` in the firewall permanently and reload\n- From workstation, test the site",
   "snapshot_first": false,
   "duration_minutes": null,
   "steps": [
     {
       "id": "start",
-      "title": "Start the lab and log in to servera",
-      "details": "Setup configures a site on port 8082. SELinux and the firewall do not allow it yet.",
+      "title": "Start the lab with `oslab start firewall-ports` and log in to `servera`",
+      "details": "- Run the start command on **workstation**, then connect with `ssh servera` or the Console.\n- Setup configures a site on port 8082.\n- SELinux and the firewall do not allow it yet.",
       "hint": "Start on workstation, then ssh.",
       "solution": "oslab start firewall-ports\nssh servera"
     },
     {
       "id": "try",
-      "title": "Try to start httpd and find out why it fails",
+      "title": "Try to start `httpd` and find out why it fails",
       "hint": "systemctl start, then the audit log or journal.",
       "solution": "sudo systemctl start httpd\nsudo ausearch -m avc -ts recent | tail -3"
     },
     {
       "id": "selinux",
-      "title": "Allow httpd to use TCP port 8082 in SELinux",
+      "title": "Allow `httpd` to use TCP port `8082` in SELinux",
       "hint": "http_port_t.",
       "solution": "sudo semanage port -a -t http_port_t -p tcp 8082"
     },
     {
       "id": "start-httpd",
-      "title": "Start httpd and enable it at boot",
+      "title": "Start `httpd` and enable it at boot",
       "hint": "enable --now.",
       "solution": "sudo systemctl enable --now httpd"
     },
     {
       "id": "firewall",
-      "title": "Open TCP port 8082 in the firewall permanently and reload",
+      "title": "Open TCP port `8082` in the firewall permanently and reload",
       "hint": "--permanent --add-port, then --reload.",
       "solution": "sudo firewall-cmd --permanent --add-port=8082/tcp\nsudo firewall-cmd --reload\nsudo firewall-cmd --list-ports"
     },
     {
       "id": "test",
       "title": "From workstation, test the site",
-      "details": "One-VM lab: workstation is this same VM, so run curl here. A machine can always reach itself, so this test works even before the firewall rule is added. The grader checks the rule itself, so your grade is still right. To see the firewall block a request, run curl from another machine, for example your own computer, to this VM's address (ip -br a) on port 8082, before and after adding the rule.",
+      "details": "- One-VM lab: workstation is this same VM, so run curl here.\n- A machine can always reach itself, so this test works even before the firewall rule is added.\n- The grader checks the rule itself, so your grade is still right.\n- To see the firewall block a request, run curl from another machine, for example your own computer, to this VM's address (ip -br a) on port 8082, before and after adding the rule.",
       "hint": "Use curl with servera's address.",
       "solution": "curl http://servera.lab.example.com:8082"
     },
     {
       "id": "grade",
-      "title": "Grade on workstation",
+      "title": "Run `oslab grade firewall-ports` on workstation",
       "hint": "Run it on workstation.",
-      "solution": "oslab grade firewall-ports"
+      "solution": "oslab grade firewall-ports",
+      "details": "- You can also click the **Check** button on the portal.\n- Once all tasks pass, run `oslab finish firewall-ports` or click **Finish lab**."
     }
   ]
 }

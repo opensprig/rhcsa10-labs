@@ -2,15 +2,16 @@
   "format": 1,
   "key": "journal-and-time",
   "title": "Analyze and Store Logs",
-  "instructions": "Make the system journal persistent, set the time zone and configure time synchronisation with chrony on servera. Start the lab on workstation, complete the tasks, then run the grader on workstation.",
+  "instructions": "In this lab you will learn how to make the system journal persistent, set the time zone and configure time synchronisation with chrony on servera. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Make the journal persistent\n- Limit the journal to `200M` with `SystemMaxUse`\n- Set the time zone to `Asia/Riyadh`\n- Add the NTP server `172.25.250.9` with `iburst` to `/etc/chrony.conf`\n- Turn on NTP, restart `chronyd` and enable it at boot",
   "snapshot_first": false,
   "duration_minutes": null,
   "steps": [
     {
       "id": "start",
-      "title": "Start the lab and log in to servera",
+      "title": "Start the lab with `oslab start journal-and-time` and log in to `servera`",
       "hint": "Start on workstation, then ssh.",
-      "solution": "oslab start journal-and-time\nssh servera"
+      "solution": "oslab start journal-and-time\nssh servera",
+      "details": "- Run the start command on **workstation**, then connect with `ssh servera` or the Console."
     },
     {
       "id": "persistent",
@@ -20,34 +21,35 @@
     },
     {
       "id": "limit",
-      "title": "Limit the journal to 200 MB with SystemMaxUse",
-      "details": "Use a drop-in file /etc/systemd/journald.conf.d/lab.conf.",
+      "title": "Limit the journal to `200M` with `SystemMaxUse`",
+      "details": "- Use a drop-in file `/etc/systemd/journald.conf.d/lab.conf`.",
       "hint": "A [Journal] section with SystemMaxUse=200M.",
       "solution": "sudo mkdir -p /etc/systemd/journald.conf.d\nprintf \"[Journal]\\nSystemMaxUse=200M\\n\" | sudo tee /etc/systemd/journald.conf.d/lab.conf\nsudo systemctl restart systemd-journald"
     },
     {
       "id": "zone",
-      "title": "Set the time zone to Asia/Riyadh",
+      "title": "Set the time zone to `Asia/Riyadh`",
       "hint": "timedatectl set-timezone.",
       "solution": "sudo timedatectl set-timezone Asia/Riyadh\ntimedatectl"
     },
     {
       "id": "server",
-      "title": "Add the NTP server 172.25.250.9 with iburst to /etc/chrony.conf",
+      "title": "Add the NTP server `172.25.250.9` with `iburst` to `/etc/chrony.conf`",
       "hint": "A line starting with server.",
       "solution": "echo \"server 172.25.250.9 iburst\" | sudo tee -a /etc/chrony.conf"
     },
     {
       "id": "ntp",
-      "title": "Turn on NTP, restart chronyd and enable it at boot",
+      "title": "Turn on NTP, restart `chronyd` and enable it at boot",
       "hint": "set-ntp true and enable --now chronyd.",
       "solution": "sudo timedatectl set-ntp true\nsudo systemctl enable --now chronyd\nsudo systemctl restart chronyd\nchronyc sources"
     },
     {
       "id": "grade",
-      "title": "Grade on workstation",
+      "title": "Run `oslab grade journal-and-time` on workstation",
       "hint": "Run it on workstation.",
-      "solution": "oslab grade journal-and-time"
+      "solution": "oslab grade journal-and-time",
+      "details": "- You can also click the **Check** button on the portal.\n- Once all tasks pass, run `oslab finish journal-and-time` or click **Finish lab**."
     }
   ]
 }
