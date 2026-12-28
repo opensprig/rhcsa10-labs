@@ -9,56 +9,56 @@
     {
       "id": "start",
       "title": "Start the lab with `oslab start process-priority` and log in to `servera`",
-      "details": "Run the start command on **workstation**, then connect with `ssh servera` or the Console.\n\nSetup started three scripts as `student`: `labburn-a` (uses a lot of CPU), `labburn-b` and `labburn-c` (use a little).",
+      "details": "- Run the start command on **workstation**, then connect with `ssh servera` or the Console.\n- Setup started three scripts as `student`: `labburn-a` (uses a lot of CPU), `labburn-b` and `labburn-c` (use a little).",
       "hint": "Start on workstation, then ssh.",
       "solution": "oslab start process-priority\nssh servera"
     },
     {
       "id": "top",
       "title": "Save the PID of the process that uses the most CPU in `~/top-cpu.pid`",
-      "details": "Run `top` (press `q` to quit) or `ps aux --sort=-%cpu | head` and read the **%CPU** column. One `labburn` script uses far more CPU than the others.\n\nSave **only the PID** in `/home/student/top-cpu.pid` (also written `~/top-cpu.pid`).",
+      "details": "- Run `top` (press `q` to quit) or `ps aux --sort=-%cpu | head` and read the **%CPU** column.\n- One `labburn` script uses far more CPU than the others.\n- Save **only the PID** in `/home/student/top-cpu.pid` (also written `~/top-cpu.pid`).",
       "hint": "ps aux --sort=-%cpu | head -5",
       "solution": "ps aux --sort=-%cpu | head -5\npgrep -x labburn-a > ~/top-cpu.pid\ncat ~/top-cpu.pid"
     },
     {
       "id": "nice10",
       "title": "Start `sleep 4001` in the background with niceness `10`",
-      "details": "Niceness ranges from `-20` (highest priority) to `19` (lowest). `nice -n 10 COMMAND &` starts a command that gives way to other work.\n\nCheck the `NI` column with `ps -o pid,ni,cmd -C sleep`.",
+      "details": "- Niceness ranges from `-20` (highest priority) to `19` (lowest).\n- `nice -n 10 COMMAND &` starts a command that gives way to other work.\n- Check the `NI` column with `ps -o pid,ni,cmd -C sleep`.",
       "hint": "nice -n 10 command &",
       "solution": "nice -n 10 sleep 4001 &\nps -o pid,ni,cmd -C sleep"
     },
     {
       "id": "renice-b",
       "title": "Change the niceness of `labburn-b` to `19`",
-      "details": "Find the PID with `pgrep -x labburn-b`, then run `renice -n 19 -p PID`. A normal user may only **raise** the niceness of their own processes, so no `sudo` is needed.",
+      "details": "- Find the PID with `pgrep -x labburn-b`, then run `renice -n 19 -p PID`.\n- A normal user may only **raise** the niceness of their own processes, so no `sudo` is needed.",
       "hint": "renice -n 19 -p PID",
       "solution": "renice -n 19 -p $(pgrep -x labburn-b)\nps -o pid,ni,cmd -p $(pgrep -x labburn-b)"
     },
     {
       "id": "renice-c",
       "title": "Change the niceness of `labburn-c` to `-5` with `sudo renice`",
-      "details": "A negative niceness gives a process more CPU time, so only root may set it. A leading minus is part of the number: `sudo renice -n -5 -p PID`.",
+      "details": "- A negative niceness gives a process more CPU time, so only root may set it.\n- A leading minus is part of the number: `sudo renice -n -5 -p PID`.",
       "hint": "sudo renice -n -5 -p PID",
       "solution": "sudo renice -n -5 -p $(pgrep -x labburn-c)\nps -o pid,ni,cmd -p $(pgrep -x labburn-c)"
     },
     {
       "id": "load",
       "title": "Save the output of `uptime` in `~/load.txt`",
-      "details": "The load average shows how many processes wanted the CPU over the last 1, 5 and 15 minutes. Save the output in `/home/student/load.txt` (also written `~/load.txt`).",
+      "details": "- The load average shows how many processes wanted the CPU over the last 1, 5 and 15 minutes.\n- Save the output in `/home/student/load.txt` (also written `~/load.txt`).",
       "hint": "uptime > file",
       "solution": "uptime > ~/load.txt\ncat ~/load.txt"
     },
     {
       "id": "kill-a",
       "title": "Stop the CPU-heavy process with `kill $(cat ~/top-cpu.pid)`",
-      "details": "End the process whose PID you saved in `~/top-cpu.pid`. Leave `labburn-b` and `labburn-c` running with the priorities you gave them. Run `top` again: the load should drop.",
+      "details": "- End the process whose PID you saved in `~/top-cpu.pid`.\n- Leave `labburn-b` and `labburn-c` running with the priorities you gave them.\n- Run `top` again: the load should drop.",
       "hint": "kill $(cat ~/top-cpu.pid)",
       "solution": "kill $(cat ~/top-cpu.pid)\npgrep -a labburn"
     },
     {
       "id": "grade",
       "title": "Run `oslab grade process-priority` on workstation",
-      "details": "You can also click the **Check** button on the portal. Once all tasks pass, run `oslab finish process-priority` or click **Finish lab**.",
+      "details": "- You can also click the **Check** button on the portal.\n- Once all tasks pass, run `oslab finish process-priority` or click **Finish lab**.",
       "hint": "Run it on workstation. Fix any FAIL line and grade again.",
       "solution": "oslab grade process-priority"
     }

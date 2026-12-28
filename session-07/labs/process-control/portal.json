@@ -9,7 +9,7 @@
     {
       "id": "start",
       "title": "Start the lab with `oslab start process-control` and log in to `servera`",
-      "details": "Run the start command on **workstation**, then connect with `ssh servera` or the Console.\n\nSetup started a busy script `labhog.sh` and a `sleep 7777` process.",
+      "details": "- Run the start command on **workstation**, then connect with `ssh servera` or the Console.\n- Setup started a busy script `labhog.sh` and a `sleep 7777` process.",
       "hint": "Start on workstation, then ssh.",
       "solution": "oslab start process-control\nssh servera"
     },
@@ -18,42 +18,42 @@
       "title": "Save the PID of `labhog.sh` in `~/hog.pid`",
       "hint": "pgrep with -f, or ps and grep.",
       "solution": "pgrep -f labhog.sh > ~/hog.pid\ncat ~/hog.pid",
-      "details": "Find the PID with `pgrep -f labhog.sh` or with `ps` and `grep`. Save **only the PID** in `/home/student/hog.pid` (also written `~/hog.pid`)."
+      "details": "- Find the PID with `pgrep -f labhog.sh` or with `ps` and `grep`.\n- Save **only the PID** in `/home/student/hog.pid` (also written `~/hog.pid`)."
     },
     {
       "id": "renice",
       "title": "Set the niceness of `labhog.sh` to `15`",
       "hint": "renice -n 15 -p PID.",
       "solution": "renice -n 15 -p $(cat ~/hog.pid)\nps -o pid,ni,stat,cmd -p $(cat ~/hog.pid)",
-      "details": "`renice -n 15 -p PID` changes the niceness of a running process. Use the PID saved in `~/hog.pid`. Check the `NI` column with `ps -o pid,ni,cmd -p PID`."
+      "details": "- `renice -n 15 -p PID` changes the niceness of a running process.\n- Use the PID saved in `~/hog.pid`.\n- Check the `NI` column with `ps -o pid,ni,cmd -p PID`."
     },
     {
       "id": "stop",
       "title": "Pause `labhog.sh` with `kill -STOP`, without killing it",
       "hint": "SIGSTOP. The state becomes T.",
       "solution": "kill -STOP $(cat ~/hog.pid)\nps -o pid,stat,cmd -p $(cat ~/hog.pid)",
-      "details": "`SIGSTOP` suspends the process but keeps it in memory. Its state in `ps` becomes `T`. Do not use `kill -9`."
+      "details": "- `SIGSTOP` suspends the process but keeps it in memory.\n- Its state in `ps` becomes `T`.\n- Do not use `kill -9`."
     },
     {
       "id": "term",
       "title": "Terminate the process `sleep 7777`",
       "hint": "pgrep, then kill (SIGTERM).",
       "solution": "kill $(pgrep -f \"sleep 7777\")",
-      "details": "Find it with `pgrep -f \"sleep 7777\"`, then end it with `kill PID`. `kill` sends signal 15 (`TERM`) by default."
+      "details": "- Find it with `pgrep -f \"sleep 7777\"`, then end it with `kill PID`.\n- `kill` sends signal 15 (`TERM`) by default."
     },
     {
       "id": "nohup",
       "title": "Start `sleep 6666` in the background with niceness `10` so that it survives a logout",
       "hint": "nohup, nice -n 10, and &.",
       "solution": "nohup nice -n 10 sleep 6666 >/dev/null 2>&1 &",
-      "details": "Combine `nohup`, `nice -n 10` and `&`. Send the output to `/dev/null` to keep the terminal clean."
+      "details": "- Combine `nohup`, `nice -n 10` and `&`.\n- Send the output to `/dev/null` to keep the terminal clean."
     },
     {
       "id": "grade",
       "title": "Run `oslab grade process-control` on workstation",
       "hint": "Run it on workstation.",
       "solution": "oslab grade process-control",
-      "details": "You can also click the **Check** button on the portal. Fix any `FAIL` line and grade again."
+      "details": "- You can also click the **Check** button on the portal.\n- Fix any `FAIL` line and grade again."
     }
   ]
 }

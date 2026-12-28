@@ -9,49 +9,49 @@
     {
       "id": "start",
       "title": "Start the lab with `oslab start job-control` and log in to `servera`",
-      "details": "Run the start command on **workstation**, then connect with `ssh servera` or the Console.\n\nSetup started `labsleep 3004` as `student` and three `labsleep` processes as `tester`. `labsleep` is a copy of `sleep` with another name, so `ps` finds it easily.",
+      "details": "- Run the start command on **workstation**, then connect with `ssh servera` or the Console.\n- Setup started `labsleep 3004` as `student` and three `labsleep` processes as `tester`.\n- `labsleep` is a copy of `sleep` with another name, so `ps` finds it easily.",
       "hint": "Start on workstation, then ssh.",
       "solution": "oslab start job-control\nssh servera"
     },
     {
       "id": "nohup",
       "title": "Start `sleep 3001` in the background with `nohup` so that it survives a logout",
-      "details": "A job started with `&` gets a hangup signal at logout and stops. `nohup` makes the command ignore that signal.\n\nCheck it with `jobs` and `ps -u student`.",
+      "details": "- A job started with `&` gets a hangup signal at logout and stops.\n- `nohup` makes the command ignore that signal.\n- Check it with `jobs` and `ps -u student`.",
       "hint": "nohup COMMAND &",
       "solution": "nohup sleep 3001 &\njobs\nps -u student -o pid,stat,cmd | grep '[s]leep 3001'"
     },
     {
       "id": "suspend",
       "title": "Run `sleep 3002`, suspend it with **Ctrl+Z**, then resume it in the background with `bg`",
-      "details": "Run `sleep 3002` without `&` and press **Ctrl+Z**: the shell prints `Stopped`. Type `bg` to let it continue.\n\n`jobs` shows `Stopped` before `bg` and `Running` after it. Leave the job running.",
+      "details": "- Run `sleep 3002` without `&` and press **Ctrl+Z**: the shell prints `Stopped`.\n- Type `bg` to let it continue.\n- `jobs` shows `Stopped` before `bg` and `Running` after it.\n- Leave the job running.",
       "hint": "Ctrl+Z suspends. bg resumes in the background.",
       "solution": "sleep 3002\n# press Ctrl+Z, then:\nbg\njobs"
     },
     {
       "id": "stop-student",
       "title": "Stop the `labsleep 3004` process that belongs to `student`",
-      "details": "Find it with `pgrep -a labsleep`, then end it with `kill PID` or `pkill`. Both send signal 15 (`TERM`), which asks the process to stop.\n\nStop only that process: leave `sleep 3001` and `sleep 3002` running.",
+      "details": "- Find it with `pgrep -a labsleep`, then end it with `kill PID` or `pkill`.\n- Both send signal 15 (`TERM`), which asks the process to stop.\n- Stop only that process: leave `sleep 3001` and `sleep 3002` running.",
       "hint": "pgrep -a labsleep, then kill PID. Or pkill -u student labsleep.",
       "solution": "pgrep -a labsleep\npkill -u student labsleep\npgrep -a labsleep"
     },
     {
       "id": "stop-tester",
       "title": "Stop every process of the user `tester` with `sudo pkill -u tester`",
-      "details": "`pkill -u` ends all processes of one user. You need `sudo` because they belong to another user.\n\nDo not delete the account. Check with `pgrep -u tester`, which should print nothing.",
+      "details": "- `pkill -u` ends all processes of one user.\n- You need `sudo` because they belong to another user.\n- Do not delete the account.\n- Check with `pgrep -u tester`, which should print nothing.",
       "hint": "sudo pkill -u USER",
       "solution": "pgrep -u tester -a\nsudo pkill -u tester\npgrep -u tester -a"
     },
     {
       "id": "signals",
       "title": "Save the numbers of `TERM`, `KILL` and `HUP`, in that order, in `~/signals.txt`",
-      "details": "`kill -l NAME` prints the number of a signal, and it accepts several names at once.\n\nThe file `/home/student/signals.txt` (also written `~/signals.txt`) should hold three lines.",
+      "details": "- `kill -l NAME` prints the number of a signal, and it accepts several names at once.\n- The file `/home/student/signals.txt` (also written `~/signals.txt`) should hold three lines.",
       "hint": "kill -l TERM KILL HUP",
       "solution": "kill -l TERM KILL HUP > ~/signals.txt\ncat ~/signals.txt"
     },
     {
       "id": "grade",
       "title": "Run `oslab grade job-control` on workstation",
-      "details": "You can also click the **Check** button on the portal. Once all tasks pass, run `oslab finish job-control` or click **Finish lab**.",
+      "details": "- You can also click the **Check** button on the portal.\n- Once all tasks pass, run `oslab finish job-control` or click **Finish lab**.",
       "hint": "Run it on workstation. Fix any FAIL line and grade again.",
       "solution": "oslab grade job-control"
     }
