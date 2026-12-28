@@ -17,37 +17,43 @@
       "id": "showmount",
       "title": "List the exports of serverb and save the output in `~/exports.txt`",
       "hint": "showmount -e.",
-      "solution": "showmount -e serverb.lab.example.com | tee ~/exports.txt"
+      "solution": "showmount -e serverb.lab.example.com | tee ~/exports.txt",
+      "details": "- `showmount -e serverb.lab.example.com` lists the directories that `serverb` exports over NFS.\n- Save the output in `~/exports.txt`. `tee` shows it and saves it."
     },
     {
       "id": "manual",
       "title": "Mount the export on `/mnt/nfs-test`, read `readme.txt`, then unmount it",
       "hint": "mount -t nfs, then umount.",
-      "solution": "sudo mkdir /mnt/nfs-test\nsudo mount -t nfs serverb.lab.example.com:/export/data /mnt/nfs-test\ncat /mnt/nfs-test/readme.txt\nsudo umount /mnt/nfs-test"
+      "solution": "sudo mkdir /mnt/nfs-test\nsudo mount -t nfs serverb.lab.example.com:/export/data /mnt/nfs-test\ncat /mnt/nfs-test/readme.txt\nsudo umount /mnt/nfs-test",
+      "details": "- Create the mount point with `sudo mkdir /mnt/nfs-test`.\n- Mount with `sudo mount -t nfs serverb.lab.example.com:/export/data /mnt/nfs-test`.\n- Read `readme.txt` with `cat`, then run `sudo umount /mnt/nfs-test`."
     },
     {
       "id": "master",
       "title": "Create the master map `/etc/auto.master.d/lab.autofs` for `/shares`",
       "hint": "mount point, then the map file path.",
-      "solution": "echo \"/shares /etc/auto.lab\" | sudo tee /etc/auto.master.d/lab.autofs"
+      "solution": "echo \"/shares /etc/auto.lab\" | sudo tee /etc/auto.master.d/lab.autofs",
+      "details": "- The **master map** tells autofs which directory to manage and which map file to use.\n- Write the line `/shares /etc/auto.lab` in `/etc/auto.master.d/lab.autofs`."
     },
     {
       "id": "map",
       "title": "Create `/etc/auto.lab` with the key `data` for `serverb:/export/data` (`rw,sync`)",
       "hint": "key, options, source.",
-      "solution": "echo \"data -rw,sync serverb.lab.example.com:/export/data\" | sudo tee /etc/auto.lab"
+      "solution": "echo \"data -rw,sync serverb.lab.example.com:/export/data\" | sudo tee /etc/auto.lab",
+      "details": "- A map line has a key, the mount options and the source: `data -rw,sync serverb.lab.example.com:/export/data`.\n- The key `data` becomes the directory `/shares/data`."
     },
     {
       "id": "enable",
       "title": "Enable and start `autofs`",
       "hint": "enable --now.",
-      "solution": "sudo systemctl enable --now autofs"
+      "solution": "sudo systemctl enable --now autofs",
+      "details": "- `sudo systemctl enable --now autofs` starts the service and enables it at boot.\n- Restart it with `sudo systemctl restart autofs` if you change a map later."
     },
     {
       "id": "use",
       "title": "Read `/shares/data/readme.txt` and confirm the mount",
       "hint": "Accessing the path triggers the mount.",
-      "solution": "cat /shares/data/readme.txt\nfindmnt /shares/data"
+      "solution": "cat /shares/data/readme.txt\nfindmnt /shares/data",
+      "details": "- Autofs mounts the share the moment you use the path.\n- Run `cat /shares/data/readme.txt`, then `findmnt /shares/data` to see the mount."
     },
     {
       "id": "grade",

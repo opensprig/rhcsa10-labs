@@ -17,37 +17,43 @@
       "id": "maria",
       "title": "Create `maria`: UID `3001`, comment `Maria Lopez`, shell `/bin/bash`",
       "hint": "useradd options: -u UID, -c comment, -s shell.",
-      "solution": "sudo useradd -u 3001 -c \"Maria Lopez\" -s /bin/bash maria\nid maria\ngrep maria /etc/passwd"
+      "solution": "sudo useradd -u 3001 -c \"Maria Lopez\" -s /bin/bash maria\nid maria\ngrep maria /etc/passwd",
+      "details": "- `useradd` options: `-u` sets the UID, `-c` the comment and `-s` the login shell.\n- Check with `id maria` and `grep maria /etc/passwd`."
     },
     {
       "id": "svc",
       "title": "Create the system account `svc-backup` with `/sbin/nologin`",
       "hint": "-r creates a system account. The shell /sbin/nologin blocks login.",
-      "solution": "sudo useradd -r -s /sbin/nologin svc-backup\nid svc-backup"
+      "solution": "sudo useradd -r -s /sbin/nologin svc-backup\nid svc-backup",
+      "details": "- `-r` creates a **system account** (UID below 1000, no home directory by default).\n- The shell `/sbin/nologin` blocks interactive login."
     },
     {
       "id": "tom-change",
       "title": "Change `tom`: comment `Tom Baker`, shell `/bin/sh`",
       "hint": "usermod takes the same -c and -s options as useradd.",
-      "solution": "sudo usermod -c \"Tom Baker\" -s /bin/sh tom"
+      "solution": "sudo usermod -c \"Tom Baker\" -s /bin/sh tom",
+      "details": "- `usermod` changes an existing account and takes the same `-c` and `-s` options as `useradd`.\n- Check with `grep tom /etc/passwd`."
     },
     {
       "id": "tom-lock",
       "title": "Lock the account of `tom`",
       "hint": "usermod has a lock option. passwd -S shows the state.",
-      "solution": "sudo usermod -L tom\nsudo passwd -S tom"
+      "solution": "sudo usermod -L tom\nsudo passwd -S tom",
+      "details": "- `usermod -L` locks the password of an account.\n- `passwd -S tom` shows the state: `LK` means locked."
     },
     {
       "id": "temp1",
       "title": "Delete `temp1` together with its home directory",
       "hint": "userdel needs one option to remove the home directory as well.",
-      "solution": "sudo userdel -r temp1"
+      "solution": "sudo userdel -r temp1",
+      "details": "- `userdel temp1` removes the account but keeps the home directory.\n- Add `-r` to remove the home directory and the mail spool too."
     },
     {
       "id": "fields",
       "title": "Name the seven fields of the `maria` line in `/etc/passwd`",
       "hint": "Seven fields separated by colons. Read them left to right.",
-      "solution": "grep -E '^(maria|svc-backup|tom):' /etc/passwd\n# Read each line as seven fields (this line is not a command): name:x:UID:GID:comment:home:shell\n# user name, password placeholder (x), UID, primary group ID, comment, home directory, login shell"
+      "solution": "grep -E '^(maria|svc-backup|tom):' /etc/passwd\n# Read each line as seven fields (this line is not a command): name:x:UID:GID:comment:home:shell\n# user name, password placeholder (x), UID, primary group ID, comment, home directory, login shell",
+      "details": "- Each line of `/etc/passwd` has seven fields separated by colons.\n- In order: user name, password placeholder (`x`), UID, primary group ID, comment, home directory, login shell.\n- Read the `maria` line with `grep maria /etc/passwd`."
     },
     {
       "id": "grade",

@@ -17,31 +17,36 @@
       "id": "mode",
       "title": "Show the current SELinux mode and the mode set in the config file",
       "hint": "getenforce and /etc/selinux/config.",
-      "solution": "getenforce\ngrep ^SELINUX= /etc/selinux/config"
+      "solution": "getenforce\ngrep ^SELINUX= /etc/selinux/config",
+      "details": "- `getenforce` prints the running mode.\n- `grep ^SELINUX= /etc/selinux/config` shows the mode used at the next boot."
     },
     {
       "id": "before",
       "title": "Look at the label of `/web/index.html`",
       "hint": "ls -Z.",
-      "solution": "ls -Zd /web /web/index.html"
+      "solution": "ls -Zd /web /web/index.html",
+      "details": "- `ls -Z` shows the SELinux label of a file.\n- The label of `/web/index.html` is wrong for a web server. You fix it in the next tasks."
     },
     {
       "id": "rule",
       "title": "Add a default rule so `/web` and everything below it is labeled `httpd_sys_content_t`",
       "hint": "semanage fcontext -a -t. The path needs a regex like (/.*)?.",
-      "solution": "sudo semanage fcontext -a -t httpd_sys_content_t \"/web(/.*)?\""
+      "solution": "sudo semanage fcontext -a -t httpd_sys_content_t \"/web(/.*)?\"",
+      "details": "- `semanage fcontext -a -t TYPE PATH` stores a default label for a path.\n- Write the path as a pattern to include everything below it: `/web(/.*)?`.\n- This only saves the rule. It does not change any file yet."
     },
     {
       "id": "apply",
       "title": "Apply the rule to the existing files",
       "hint": "restorecon -Rv.",
-      "solution": "sudo restorecon -Rv /web"
+      "solution": "sudo restorecon -Rv /web",
+      "details": "- `restorecon -Rv /web` applies the stored rules to the existing files.\n- `-R` works recursively and `-v` prints each label it changes."
     },
     {
       "id": "after",
       "title": "Save the new label of `/web/index.html` in `~/context.txt`",
       "hint": "ls -Z, then redirect.",
-      "solution": "ls -Z /web/index.html > ~/context.txt\ncat ~/context.txt"
+      "solution": "ls -Z /web/index.html > ~/context.txt\ncat ~/context.txt",
+      "details": "- `ls -Z /web/index.html` should now show `httpd_sys_content_t`.\n- Save the output in `~/context.txt` with `>`."
     },
     {
       "id": "grade",

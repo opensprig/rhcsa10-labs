@@ -17,49 +17,57 @@
       "id": "id-sudo",
       "title": "Check your groups and `sudo` rights",
       "hint": "id shows your groups. sudo has an option that lists what you may run.",
-      "solution": "id\nsudo -l"
+      "solution": "id\nsudo -l",
+      "details": "- `id` shows your user ID and your groups.\n- `sudo -l` lists the commands `sudo` lets you run."
     },
     {
       "id": "su-root",
       "title": "Switch to root with `su -` and `exit`",
       "hint": "The dash after su gives a login shell with root environment.",
-      "solution": "su -\nwhoami\nexit"
+      "solution": "su -\nwhoami\nexit",
+      "details": "- `su -` switches to root and loads root's login environment. The dash matters.\n- Run `whoami` to confirm, then `exit` to return to your own user."
     },
     {
       "id": "sudo-u",
       "title": "Compare `sudo whoami` with `sudo -u devuser whoami`",
       "hint": "The -u option picks the user the command runs as.",
-      "solution": "sudo whoami\nsudo -u devuser whoami"
+      "solution": "sudo whoami\nsudo -u devuser whoami",
+      "details": "- `sudo COMMAND` runs a command as root. `sudo -u USER COMMAND` runs it as another user.\n- The two `whoami` commands should print `root` and `devuser`."
     },
     {
       "id": "devuser-fail",
       "title": "Show that `devuser` cannot use `sudo` yet",
       "hint": "Log in as devuser with su -, then try any sudo command.",
-      "solution": "su - devuser\nsudo whoami\nexit"
+      "solution": "su - devuser\nsudo whoami\nexit",
+      "details": "- Switch with `su - devuser`, then try `sudo whoami`.\n- `sudo` refuses, because `devuser` is not yet a member of the `wheel` group.\n- Type `exit` to return."
     },
     {
       "id": "wheel",
       "title": "Add `devuser` to the `wheel` group without removing other groups",
       "hint": "Append to supplementary groups with -aG. Without -a you replace them.",
-      "solution": "sudo usermod -aG wheel devuser\nid devuser"
+      "solution": "sudo usermod -aG wheel devuser\nid devuser",
+      "details": "- Members of the `wheel` group have full `sudo` rights.\n- `usermod -aG wheel devuser` adds the group. `-a` keeps the other groups: without it they are replaced.\n- Check with `id devuser`."
     },
     {
       "id": "devuser-ok",
       "title": "Check that `devuser` now has `sudo`",
       "hint": "Repeat the earlier test as devuser. It should now work.",
-      "solution": "su - devuser\nsudo whoami\nexit"
+      "solution": "su - devuser\nsudo whoami\nexit",
+      "details": "- Repeat the test: `su - devuser`, then `sudo whoami`.\n- It should now print `root`. Type `exit` to return."
     },
     {
       "id": "opsuser-file",
       "title": "Create `/etc/sudoers.d/opsuser` with `visudo`",
       "hint": "Use visudo -f so the syntax is checked. Rule format: user host=(runas) command.",
-      "solution": "sudo visudo -f /etc/sudoers.d/opsuser\n# In the editor that opens, add this line, then save and quit:\n> opsuser ALL=(root) /usr/bin/systemctl status sshd"
+      "solution": "sudo visudo -f /etc/sudoers.d/opsuser\n# In the editor that opens, add this line, then save and quit:\n> opsuser ALL=(root) /usr/bin/systemctl status sshd",
+      "details": "- `visudo -f FILE` edits a sudoers file and checks the syntax when you save.\n- Rule format: `USER HOST=(RUNAS) COMMAND`.\n- Add the line `opsuser ALL=(root) /usr/bin/systemctl status sshd`."
     },
     {
       "id": "opsuser-test",
       "title": "Test `opsuser`: `status` works, `restart` is refused",
       "hint": "Try the allowed command, then a different one. The second must be refused.",
-      "solution": "su - opsuser\nsudo systemctl status sshd\nsudo systemctl restart sshd   (refused)\nexit"
+      "solution": "su - opsuser\nsudo systemctl status sshd\nsudo systemctl restart sshd   (refused)\nexit",
+      "details": "- Switch with `su - opsuser`.\n- `sudo systemctl status sshd` must work. `sudo systemctl restart sshd` must be refused.\n- Type `exit` to return."
     },
     {
       "id": "grade",

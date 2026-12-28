@@ -17,13 +17,15 @@
       "id": "labping",
       "title": "Start `labping` now and enable it at boot",
       "hint": "One command can do both.",
-      "solution": "sudo systemctl enable --now labping\nsystemctl status labping"
+      "solution": "sudo systemctl enable --now labping\nsystemctl status labping",
+      "details": "- `systemctl enable --now` starts the service now and enables it at boot in one command.\n- Check with `systemctl status labping`."
     },
     {
       "id": "httpd",
       "title": "Install `httpd`, then start it and enable it at boot",
       "hint": "dnf install, then enable --now.",
-      "solution": "sudo dnf install -y httpd\nsudo systemctl enable --now httpd"
+      "solution": "sudo dnf install -y httpd\nsudo systemctl enable --now httpd",
+      "details": "- Install the package with `sudo dnf install httpd`.\n- Then `sudo systemctl enable --now httpd` starts it and enables it at boot."
     },
     {
       "id": "labold",
@@ -36,13 +38,15 @@
       "id": "mask",
       "title": "Mask `labmasked` so nothing can start it",
       "hint": "systemctl mask.",
-      "solution": "sudo systemctl mask labmasked\nsystemctl is-enabled labmasked"
+      "solution": "sudo systemctl mask labmasked\nsystemctl is-enabled labmasked",
+      "details": "- A **masked** unit is linked to `/dev/null`, so nothing can start it, not even a dependency.\n- Check with `systemctl is-enabled labmasked`, which prints `masked`."
     },
     {
       "id": "restart",
       "title": "Restart `httpd` and check its status",
       "hint": "restart, then status.",
-      "solution": "sudo systemctl restart httpd\nsystemctl status httpd"
+      "solution": "sudo systemctl restart httpd\nsystemctl status httpd",
+      "details": "- `systemctl restart` stops the service and starts it again.\n- `systemctl status httpd` should show `active (running)`."
     },
     {
       "id": "grade",

@@ -17,7 +17,8 @@
       "id": "persistent",
       "title": "Make the journal persistent",
       "hint": "Create /var/log/journal and restart journald.",
-      "solution": "sudo mkdir -p /var/log/journal\nsudo systemctl restart systemd-journald\njournalctl --disk-usage"
+      "solution": "sudo mkdir -p /var/log/journal\nsudo systemctl restart systemd-journald\njournalctl --disk-usage",
+      "details": "- By default the journal lives in memory and is lost at reboot. The directory `/var/log/journal` makes it persistent.\n- Create it with `sudo mkdir -p /var/log/journal`, then run `sudo systemctl restart systemd-journald`.\n- Check with `journalctl --disk-usage`."
     },
     {
       "id": "limit",
@@ -30,19 +31,22 @@
       "id": "zone",
       "title": "Set the time zone to `Asia/Riyadh`",
       "hint": "timedatectl set-timezone.",
-      "solution": "sudo timedatectl set-timezone Asia/Riyadh\ntimedatectl"
+      "solution": "sudo timedatectl set-timezone Asia/Riyadh\ntimedatectl",
+      "details": "- `timedatectl set-timezone ZONE` changes the time zone.\n- `timedatectl list-timezones` lists the valid names. Check with `timedatectl`."
     },
     {
       "id": "server",
       "title": "Add the NTP server `172.25.250.9` with `iburst` to `/etc/chrony.conf`",
       "hint": "A line starting with server.",
-      "solution": "echo \"server 172.25.250.9 iburst\" | sudo tee -a /etc/chrony.conf"
+      "solution": "echo \"server 172.25.250.9 iburst\" | sudo tee -a /etc/chrony.conf",
+      "details": "- A line starting with `server` in `/etc/chrony.conf` names a time server.\n- Add `server 172.25.250.9 iburst`. `iburst` speeds up the first synchronisation."
     },
     {
       "id": "ntp",
       "title": "Turn on NTP, restart `chronyd` and enable it at boot",
       "hint": "set-ntp true and enable --now chronyd.",
-      "solution": "sudo timedatectl set-ntp true\nsudo systemctl enable --now chronyd\nsudo systemctl restart chronyd\nchronyc sources"
+      "solution": "sudo timedatectl set-ntp true\nsudo systemctl enable --now chronyd\nsudo systemctl restart chronyd\nchronyc sources",
+      "details": "- `timedatectl set-ntp true` turns on time synchronisation.\n- `sudo systemctl enable --now chronyd` starts `chronyd` and enables it at boot. Restart it so it reads the new server.\n- Check with `chronyc sources`."
     },
     {
       "id": "grade",

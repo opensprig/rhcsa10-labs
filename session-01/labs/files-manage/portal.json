@@ -17,43 +17,50 @@
       "id": "dirs",
       "title": "Create `media` with `music`, `pictures`, `videos` and `archive`",
       "hint": "One mkdir with an option that creates parent directories.",
-      "solution": "mkdir -p media/music media/pictures media/videos media/archive"
+      "solution": "mkdir -p media/music media/pictures media/videos media/archive",
+      "details": "- `mkdir -p` creates parent directories and does not complain when one exists.\n- Create `media/music`, `media/pictures`, `media/videos` and `media/archive` in one command."
     },
     {
       "id": "files",
       "title": "Create `track01-04.mp3` and `img01-03.png` with `touch`",
       "hint": "touch creates empty files. Brace expansion like {01..04} saves typing.",
-      "solution": "touch media/music/track{01..04}.mp3\ntouch media/pictures/img{01..03}.png"
+      "solution": "touch media/music/track{01..04}.mp3\ntouch media/pictures/img{01..03}.png",
+      "details": "- `touch` creates an empty file.\n- Brace expansion saves typing: `track{01..04}.mp3` becomes `track01.mp3` to `track04.mp3`.\n- Put the music files in `media/music` and the pictures in `media/pictures`."
     },
     {
       "id": "copy-img",
       "title": "Copy `img01.png` into `media/archive`",
       "hint": "cp leaves the original in place. End the destination with a slash.",
-      "solution": "cp media/pictures/img01.png media/archive/"
+      "solution": "cp media/pictures/img01.png media/archive/",
+      "details": "- `cp SOURCE DESTINATION` copies and leaves the original in place.\n- A trailing slash on the destination (`media/archive/`) makes clear it is a directory."
     },
     {
       "id": "move-track",
       "title": "Move `track04.mp3` into `media/archive`",
       "hint": "mv moves, so the file disappears from the source directory.",
-      "solution": "mv media/music/track04.mp3 media/archive/"
+      "solution": "mv media/music/track04.mp3 media/archive/",
+      "details": "- `mv` moves a file, so it disappears from the source directory.\n- The file `track04.mp3` goes from `media/music` to `media/archive`."
     },
     {
       "id": "copy-dir",
       "title": "Copy `media/music` to `media/archive/music-backup`",
       "hint": "cp refuses directories unless you add an option for recursion.",
-      "solution": "cp -r media/music media/archive/music-backup"
+      "solution": "cp -r media/music media/archive/music-backup",
+      "details": "- `cp` refuses a directory unless you add `-r` (recursive).\n- The copy `media/archive/music-backup` must hold the same files as `media/music`."
     },
     {
       "id": "rename",
       "title": "Rename `img03.png` to `cover.png`",
       "hint": "mv also renames when the destination stays in the same directory.",
-      "solution": "mv media/pictures/img03.png media/pictures/cover.png"
+      "solution": "mv media/pictures/img03.png media/pictures/cover.png",
+      "details": "- `mv` also renames a file when the destination is in the same directory.\n- `media/pictures/img03.png` becomes `media/pictures/cover.png`."
     },
     {
       "id": "delete",
       "title": "Delete `~/obsolete-notes.txt`",
       "hint": "rm removes files. Check the whole tree afterwards with ls -R.",
-      "solution": "rm ~/obsolete-notes.txt\nls -R media"
+      "solution": "rm ~/obsolete-notes.txt\nls -R media",
+      "details": "- `rm` deletes a file. There is no trash can, so check the name first.\n- Check the whole tree afterwards with `ls -R media`."
     }
   ]
 }

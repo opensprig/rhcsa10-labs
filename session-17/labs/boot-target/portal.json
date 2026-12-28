@@ -17,25 +17,29 @@
       "id": "target",
       "title": "Make `multi-user.target` the default target",
       "hint": "systemctl set-default.",
-      "solution": "systemctl get-default\nsudo systemctl set-default multi-user.target"
+      "solution": "systemctl get-default\nsudo systemctl set-default multi-user.target",
+      "details": "- The **default target** decides what state the system boots into.\n- `systemctl get-default` shows the current one.\n- `sudo systemctl set-default multi-user.target` changes it for the next boot."
     },
     {
       "id": "arg",
       "title": "Add the kernel argument `lab=boot` to every installed kernel",
       "hint": "grubby with --update-kernel=ALL and --args.",
-      "solution": "sudo grubby --update-kernel=ALL --args=\"lab=boot\"\nsudo grubby --info=DEFAULT"
+      "solution": "sudo grubby --update-kernel=ALL --args=\"lab=boot\"\nsudo grubby --info=DEFAULT",
+      "details": "- `grubby` edits the boot entries.\n- `sudo grubby --update-kernel=ALL --args=\"lab=boot\"` adds the argument to every installed kernel.\n- Check with `sudo grubby --info=DEFAULT`."
     },
     {
       "id": "blame",
       "title": "Save the ten slowest boot units in `~/blame.txt`",
       "hint": "systemd-analyze blame and head.",
-      "solution": "systemd-analyze blame | head -10 > ~/blame.txt"
+      "solution": "systemd-analyze blame | head -10 > ~/blame.txt",
+      "details": "- `systemd-analyze blame` lists the units by the time they needed to start, slowest first.\n- Keep the first ten lines with `head -10` and save them in `~/blame.txt`."
     },
     {
       "id": "errors",
       "title": "Save the error messages of this boot in `~/boot-errors.txt`",
       "hint": "journalctl -b -p err.",
-      "solution": "sudo journalctl -b -p err > ~/boot-errors.txt"
+      "solution": "sudo journalctl -b -p err > ~/boot-errors.txt",
+      "details": "- `journalctl -b -p err` shows the messages of priority `err` and worse since the boot.\n- Run it with `sudo` and save the output in `~/boot-errors.txt`."
     },
     {
       "id": "grade",

@@ -17,31 +17,36 @@
       "id": "attach",
       "title": "Attach `/var/lib/lab-usb.img` as a loop device and note its name",
       "hint": "losetup has an option that finds a free device and prints it.",
-      "solution": "sudo losetup --find --show /var/lib/lab-usb.img"
+      "solution": "sudo losetup --find --show /var/lib/lab-usb.img",
+      "details": "- `losetup --find --show FILE` attaches a file as a loop device and prints its name, for example `/dev/loop0`.\n- Note the name: you need it to mount the disk."
     },
     {
       "id": "identify",
       "title": "Identify the filesystem type and label",
       "hint": "lsblk -f or blkid.",
-      "solution": "lsblk -f\nsudo blkid"
+      "solution": "lsblk -f\nsudo blkid",
+      "details": "- `lsblk -f` shows the file system type, label and UUID of every device.\n- `sudo blkid` prints the same details."
     },
     {
       "id": "mount",
       "title": "Mount it on `/mnt/labusb` and leave it mounted",
       "hint": "Create the directory first. Mount by label if you like.",
-      "solution": "sudo mkdir /mnt/labusb\nsudo mount LABEL=LABUSB /mnt/labusb\nfindmnt /mnt/labusb"
+      "solution": "sudo mkdir /mnt/labusb\nsudo mount LABEL=LABUSB /mnt/labusb\nfindmnt /mnt/labusb",
+      "details": "- Create the mount point first: `sudo mkdir /mnt/labusb`.\n- Mount by label with `sudo mount LABEL=LABUSB /mnt/labusb`.\n- Check with `findmnt /mnt/labusb` and leave the disk mounted."
     },
     {
       "id": "find",
       "title": "Find `report-2025.txt` on the disk and save its full path in `~/found.txt`",
       "hint": "find with -name.",
-      "solution": "find /mnt/labusb -name \"report-2025.txt\" > ~/found.txt\ncat ~/found.txt"
+      "solution": "find /mnt/labusb -name \"report-2025.txt\" > ~/found.txt\ncat ~/found.txt",
+      "details": "- `find DIRECTORY -name NAME` searches a directory tree by file name.\n- Search `/mnt/labusb` and save the path that it prints in `~/found.txt`."
     },
     {
       "id": "copy",
       "title": "Copy `hello.txt` from the disk to `~/hello.copy`",
       "hint": "cp.",
-      "solution": "cp /mnt/labusb/hello.txt ~/hello.copy"
+      "solution": "cp /mnt/labusb/hello.txt ~/hello.copy",
+      "details": "- `cp /mnt/labusb/hello.txt ~/hello.copy` copies the file off the disk.\n- The copy must hold the same text as the original."
     },
     {
       "id": "flatpak",

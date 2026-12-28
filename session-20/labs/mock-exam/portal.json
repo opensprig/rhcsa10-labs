@@ -17,67 +17,78 @@
       "id": "user",
       "title": "1. Create the user `examuser` with UID `4000` and the password `redhat123`",
       "hint": "useradd -u, then passwd.",
-      "solution": "sudo useradd -u 4000 examuser\necho redhat123 | sudo passwd --stdin examuser"
+      "solution": "sudo useradd -u 4000 examuser\necho redhat123 | sudo passwd --stdin examuser",
+      "details": "- The user `examuser` has UID **4000**.\n- Its password is `redhat123`."
     },
     {
       "id": "group",
       "title": "2. Create the group `examteam` and make `examuser` a member",
       "hint": "groupadd, then usermod -aG.",
-      "solution": "sudo groupadd examteam\nsudo usermod -aG examteam examuser"
+      "solution": "sudo groupadd examteam\nsudo usermod -aG examteam examuser",
+      "details": "- The group `examteam` exists.\n- `examuser` is a member of `examteam`."
     },
     {
       "id": "dir",
       "title": "3. Create `/exam/data` owned by `root:examteam` with mode `2770`",
       "hint": "setgid bit.",
-      "solution": "sudo mkdir /exam/data\nsudo chown root:examteam /exam/data\nsudo chmod 2770 /exam/data"
+      "solution": "sudo mkdir /exam/data\nsudo chown root:examteam /exam/data\nsudo chmod 2770 /exam/data",
+      "details": "- The directory `/exam/data` belongs to user `root` and group `examteam`.\n- Its mode is **2770**: the group can work in it and new files keep the group `examteam`. Others have no access."
     },
     {
       "id": "pkgs",
       "title": "4. Install the packages `tree` and `rsync`",
       "hint": "dnf install.",
-      "solution": "sudo dnf install -y tree rsync"
+      "solution": "sudo dnf install -y tree rsync",
+      "details": "- The packages `tree` and `rsync` are installed."
     },
     {
       "id": "httpd",
       "title": "5. Start `httpd` and enable it at boot",
       "hint": "The package is already installed.",
-      "solution": "sudo systemctl enable --now httpd"
+      "solution": "sudo systemctl enable --now httpd",
+      "details": "- The service `httpd` runs now and starts at boot."
     },
     {
       "id": "fw",
       "title": "6. Allow the `http` service in the firewall permanently",
       "hint": "--permanent, then --reload.",
-      "solution": "sudo firewall-cmd --permanent --add-service=http\nsudo firewall-cmd --reload"
+      "solution": "sudo firewall-cmd --permanent --add-service=http\nsudo firewall-cmd --reload",
+      "details": "- The `http` service is allowed in the firewall, in the running configuration and after a reload or reboot."
     },
     {
       "id": "fcontext",
       "title": "7. Label `/exam/web` and its content `httpd_sys_content_t` permanently",
       "hint": "semanage fcontext and restorecon.",
-      "solution": "sudo semanage fcontext -a -t httpd_sys_content_t \"/exam/web(/.*)?\"\nsudo restorecon -Rv /exam/web"
+      "solution": "sudo semanage fcontext -a -t httpd_sys_content_t \"/exam/web(/.*)?\"\nsudo restorecon -Rv /exam/web",
+      "details": "- The directory `/exam/web` and everything below it has the SELinux type `httpd_sys_content_t`.\n- The label stays after a relabel, not only until the next `restorecon`."
     },
     {
       "id": "cron",
       "title": "8. Schedule a daily job at `04:00` for `examuser` that runs `date >> /tmp/exam-date.log`",
       "hint": "crontab -u examuser.",
-      "solution": "echo \"0 4 * * * date >> /tmp/exam-date.log\" | sudo crontab -u examuser -"
+      "solution": "echo \"0 4 * * * date >> /tmp/exam-date.log\" | sudo crontab -u examuser -",
+      "details": "- The user `examuser` has a cron job that runs every day at **04:00**.\n- The job runs `date >> /tmp/exam-date.log`."
     },
     {
       "id": "tz",
       "title": "9. Set the time zone to `Asia/Riyadh`",
       "hint": "timedatectl.",
-      "solution": "sudo timedatectl set-timezone Asia/Riyadh"
+      "solution": "sudo timedatectl set-timezone Asia/Riyadh",
+      "details": "- The system time zone is `Asia/Riyadh`."
     },
     {
       "id": "hosts",
       "title": "10. Make `intranet.example.com` resolve to `10.20.30.40`",
       "hint": "/etc/hosts.",
-      "solution": "echo \"10.20.30.40 intranet.example.com\" | sudo tee -a /etc/hosts"
+      "solution": "echo \"10.20.30.40 intranet.example.com\" | sudo tee -a /etc/hosts",
+      "details": "- The name `intranet.example.com` resolves to `10.20.30.40` on this machine."
     },
     {
       "id": "lv",
       "title": "11. Create a `200 MB` logical volume `lvexam` in the volume group `vgexam` on `/dev/sdb`, with XFS, mounted permanently on `/exam/lv`",
       "hint": "pvcreate, vgcreate, lvcreate, mkfs.xfs, fstab.",
-      "solution": "sudo pvcreate /dev/sdb\nsudo vgcreate vgexam /dev/sdb\nsudo lvcreate -n lvexam -L 200M vgexam\nsudo mkfs.xfs /dev/vgexam/lvexam\nsudo mkdir /exam/lv\necho \"/dev/vgexam/lvexam /exam/lv xfs defaults 0 0\" | sudo tee -a /etc/fstab\nsudo systemctl daemon-reload\nsudo mount -a"
+      "solution": "sudo pvcreate /dev/sdb\nsudo vgcreate vgexam /dev/sdb\nsudo lvcreate -n lvexam -L 200M vgexam\nsudo mkfs.xfs /dev/vgexam/lvexam\nsudo mkdir /exam/lv\necho \"/dev/vgexam/lvexam /exam/lv xfs defaults 0 0\" | sudo tee -a /etc/fstab\nsudo systemctl daemon-reload\nsudo mount -a",
+      "details": "- A volume group `vgexam` exists on `/dev/sdb`.\n- A logical volume `lvexam` of about **200 MB** exists in it, with an XFS file system.\n- It is mounted on `/exam/lv` now and after a reboot."
     },
     {
       "id": "grade",

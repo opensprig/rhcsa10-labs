@@ -17,37 +17,43 @@
       "id": "fail",
       "title": "Try to start `httpd` and read why it fails",
       "hint": "systemctl start, then the audit log.",
-      "solution": "sudo systemctl start httpd\nsudo ausearch -m avc -ts recent | tail"
+      "solution": "sudo systemctl start httpd\nsudo ausearch -m avc -ts recent | tail",
+      "details": "- `sudo systemctl start httpd` fails because SELinux does not allow the port.\n- `sudo ausearch -m avc -ts recent` shows the denial in the audit log."
     },
     {
       "id": "port",
       "title": "Allow `httpd` to use TCP port `8888`",
       "hint": "Label the port http_port_t.",
-      "solution": "sudo semanage port -a -t http_port_t -p tcp 8888"
+      "solution": "sudo semanage port -a -t http_port_t -p tcp 8888",
+      "details": "- SELinux allows a service to bind only the ports labeled for it. `http_port_t` is the label for web ports.\n- `sudo semanage port -a -t http_port_t -p tcp 8888` adds port `8888` to that label."
     },
     {
       "id": "fcontext",
       "title": "Label `/srv/labsite` and its files `httpd_sys_content_t` permanently",
       "hint": "semanage fcontext, then restorecon.",
-      "solution": "sudo semanage fcontext -a -t httpd_sys_content_t \"/srv/labsite(/.*)?\"\nsudo restorecon -Rv /srv/labsite"
+      "solution": "sudo semanage fcontext -a -t httpd_sys_content_t \"/srv/labsite(/.*)?\"\nsudo restorecon -Rv /srv/labsite",
+      "details": "- `semanage fcontext -a -t httpd_sys_content_t \"/srv/labsite(/.*)?\"` stores the label rule, including everything below the directory.\n- `sudo restorecon -Rv /srv/labsite` applies it to the existing files."
     },
     {
       "id": "boolean",
       "title": "Turn on `httpd_enable_homedirs` permanently",
       "hint": "setsebool with -P.",
-      "solution": "sudo setsebool -P httpd_enable_homedirs on"
+      "solution": "sudo setsebool -P httpd_enable_homedirs on",
+      "details": "- A **boolean** is an SELinux switch for an optional permission.\n- `sudo setsebool -P httpd_enable_homedirs on` turns it on. `-P` makes it survive a reboot."
     },
     {
       "id": "enable",
       "title": "Start `httpd` and enable it at boot",
       "hint": "enable --now.",
-      "solution": "sudo systemctl enable --now httpd"
+      "solution": "sudo systemctl enable --now httpd",
+      "details": "- After the fixes, `sudo systemctl enable --now httpd` starts the service and enables it at boot.\n- It should now start without an error."
     },
     {
       "id": "test",
       "title": "Test the site on port `8888`",
       "hint": "curl.",
-      "solution": "curl http://localhost:8888"
+      "solution": "curl http://localhost:8888",
+      "details": "- `curl http://localhost:8888` requests the page from port `8888`.\n- You should see the page text, not an error."
     },
     {
       "id": "grade",

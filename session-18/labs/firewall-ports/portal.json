@@ -17,25 +17,29 @@
       "id": "try",
       "title": "Try to start `httpd` and find out why it fails",
       "hint": "systemctl start, then the audit log or journal.",
-      "solution": "sudo systemctl start httpd\nsudo ausearch -m avc -ts recent | tail -3"
+      "solution": "sudo systemctl start httpd\nsudo ausearch -m avc -ts recent | tail -3",
+      "details": "- `sudo systemctl start httpd` fails because the service may not use port `8082` yet.\n- `sudo ausearch -m avc -ts recent | tail -3` shows the SELinux denial."
     },
     {
       "id": "selinux",
       "title": "Allow `httpd` to use TCP port `8082` in SELinux",
       "hint": "http_port_t.",
-      "solution": "sudo semanage port -a -t http_port_t -p tcp 8082"
+      "solution": "sudo semanage port -a -t http_port_t -p tcp 8082",
+      "details": "- `sudo semanage port -a -t http_port_t -p tcp 8082` allows `httpd` to use the port.\n- `http_port_t` is the SELinux label for web ports."
     },
     {
       "id": "start-httpd",
       "title": "Start `httpd` and enable it at boot",
       "hint": "enable --now.",
-      "solution": "sudo systemctl enable --now httpd"
+      "solution": "sudo systemctl enable --now httpd",
+      "details": "- `sudo systemctl enable --now httpd` starts the service and enables it at boot.\n- It starts now, because the port is allowed."
     },
     {
       "id": "firewall",
       "title": "Open TCP port `8082` in the firewall permanently and reload",
       "hint": "--permanent --add-port, then --reload.",
-      "solution": "sudo firewall-cmd --permanent --add-port=8082/tcp\nsudo firewall-cmd --reload\nsudo firewall-cmd --list-ports"
+      "solution": "sudo firewall-cmd --permanent --add-port=8082/tcp\nsudo firewall-cmd --reload\nsudo firewall-cmd --list-ports",
+      "details": "- `sudo firewall-cmd --permanent --add-port=8082/tcp` stores the rule.\n- `sudo firewall-cmd --reload` makes it active.\n- Check with `sudo firewall-cmd --list-ports`."
     },
     {
       "id": "test",

@@ -17,7 +17,8 @@
       "id": "members",
       "title": "Add `pat` and `sam` to the group `project`",
       "hint": "usermod -aG.",
-      "solution": "sudo usermod -aG project pat\nsudo usermod -aG project sam"
+      "solution": "sudo usermod -aG project pat\nsudo usermod -aG project sam",
+      "details": "- `usermod -aG project USER` adds a supplementary group. `-a` keeps the other groups.\n- Run it for `pat` and for `sam`."
     },
     {
       "id": "dir",
@@ -30,25 +31,29 @@
       "id": "notes",
       "title": "Create `/srv/project/notes.txt` with group `project` and mode `640`",
       "hint": "touch, chgrp, chmod.",
-      "solution": "sudo touch /srv/project/notes.txt\nsudo chgrp project /srv/project/notes.txt\nsudo chmod 640 /srv/project/notes.txt"
+      "solution": "sudo touch /srv/project/notes.txt\nsudo chgrp project /srv/project/notes.txt\nsudo chmod 640 /srv/project/notes.txt",
+      "details": "- Create the file with `touch`, set the group with `chgrp project` and the mode with `chmod 640`.\n- `640` means: owner read and write, group read, others nothing."
     },
     {
       "id": "script",
       "title": "Create `/srv/project/run.sh` owned by `root:project` with mode `750`",
       "hint": "chown and chmod 750.",
-      "solution": "sudo touch /srv/project/run.sh\nsudo chown root:project /srv/project/run.sh\nsudo chmod 750 /srv/project/run.sh"
+      "solution": "sudo touch /srv/project/run.sh\nsudo chown root:project /srv/project/run.sh\nsudo chmod 750 /srv/project/run.sh",
+      "details": "- `chown root:project FILE` sets the owner and the group in one command.\n- `chmod 750` gives the owner full rights, the group read and execute, and others nothing."
     },
     {
       "id": "shared",
       "title": "Create `/srv/shared` where everyone can write but only owners can delete (mode `1777`)",
       "hint": "Mode 1777.",
-      "solution": "sudo mkdir /srv/shared\nsudo chmod 1777 /srv/shared"
+      "solution": "sudo mkdir /srv/shared\nsudo chmod 1777 /srv/shared",
+      "details": "- The leading `1` in `1777` is the **sticky bit**. Everyone can write, but only the file owner (or root) can delete or rename a file.\n- Create the directory with `mkdir`, then run `chmod 1777`."
     },
     {
       "id": "umask",
       "title": "Set `umask 027` for `sam` in his `~/.bashrc`",
       "hint": "Append a line to /home/sam/.bashrc.",
-      "solution": "echo \"umask 027\" | sudo tee -a /home/sam/.bashrc"
+      "solution": "echo \"umask 027\" | sudo tee -a /home/sam/.bashrc",
+      "details": "- The `umask` decides the default permissions of new files. `027` removes all rights from others and write from the group.\n- Append the line `umask 027` to `/home/sam/.bashrc`. It applies to the next login of `sam`."
     },
     {
       "id": "verify",

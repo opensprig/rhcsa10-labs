@@ -17,37 +17,43 @@
       "id": "dirs",
       "title": "Create `~/sorted` with `invoices`, `receipts`, `notes`, `photos` and `reports`",
       "hint": "Brace expansion can create all five directories with one mkdir -p.",
-      "solution": "mkdir -p ~/sorted/{invoices,receipts,notes,photos,reports}"
+      "solution": "mkdir -p ~/sorted/{invoices,receipts,notes,photos,reports}",
+      "details": "- Brace expansion builds all five names at once: `~/sorted/{invoices,receipts,notes,photos,reports}`.\n- `mkdir -p` creates `~/sorted` and the directories below it."
     },
     {
       "id": "invoices",
       "title": "Move the 2025 invoices to `~/sorted/invoices`",
       "hint": "Match only 2025 files with a wildcard. The 2024 invoice must stay.",
-      "solution": "mv ~/inbox/invoice-2025-*.pdf ~/sorted/invoices/"
+      "solution": "mv ~/inbox/invoice-2025-*.pdf ~/sorted/invoices/",
+      "details": "- Wildcards select files by pattern. `*` matches any number of characters.\n- `invoice-2025-*.pdf` matches the 2025 invoices only. The 2024 invoice must stay in `~/inbox`."
     },
     {
       "id": "receipts",
       "title": "Move all receipts to `~/sorted/receipts`",
       "hint": "A wildcard after receipt- matches both receipts.",
-      "solution": "mv ~/inbox/receipt-*.pdf ~/sorted/receipts/"
+      "solution": "mv ~/inbox/receipt-*.pdf ~/sorted/receipts/",
+      "details": "- `receipt-*.pdf` matches both receipts.\n- Move them with `mv` so they leave `~/inbox`."
     },
     {
       "id": "notes",
       "title": "Copy (do not move) the notes to `~/sorted/notes`",
       "hint": "Copy, not move. The ? wildcard matches exactly one character.",
-      "solution": "cp ~/inbox/notes-?.txt ~/sorted/notes/"
+      "solution": "cp ~/inbox/notes-?.txt ~/sorted/notes/",
+      "details": "- Use `cp`, not `mv`: the notes must stay in `~/inbox` too.\n- `?` matches exactly one character, so `notes-?.txt` matches `notes-1.txt` and `notes-2.txt`."
     },
     {
       "id": "photos",
       "title": "Move `photo1.jpg` and `photo2.jpg` to `~/sorted/photos`",
       "hint": "photo10.jpg has two digits. Which wildcard matches only one?",
-      "solution": "mv ~/inbox/photo?.jpg ~/sorted/photos/"
+      "solution": "mv ~/inbox/photo?.jpg ~/sorted/photos/",
+      "details": "- `photo?.jpg` matches `photo1.jpg` and `photo2.jpg`.\n- It does not match `photo10.jpg`, which has two digits, so that file stays in `~/inbox`."
     },
     {
       "id": "reports",
       "title": "Create `q1.txt` to `q4.txt` in `~/sorted/reports` with one `touch`",
       "hint": "One touch with brace expansion {1..4}.",
-      "solution": "touch ~/sorted/reports/q{1..4}.txt"
+      "solution": "touch ~/sorted/reports/q{1..4}.txt",
+      "details": "- One `touch` command with brace expansion: `q{1..4}.txt` becomes `q1.txt` to `q4.txt`.\n- Create the files in `~/sorted/reports`."
     },
     {
       "id": "grade",

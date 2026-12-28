@@ -17,19 +17,22 @@
       "id": "groups",
       "title": "Create the groups `developers` (GID `30000`) and `ops`",
       "hint": "groupadd has an option to choose the GID.",
-      "solution": "sudo groupadd -g 30000 developers\nsudo groupadd ops"
+      "solution": "sudo groupadd -g 30000 developers\nsudo groupadd ops",
+      "details": "- `groupadd -g 30000 developers` creates a group with a chosen GID.\n- `groupadd ops` lets the system choose the GID."
     },
     {
       "id": "alice",
       "title": "Create `alice` with primary group `developers`",
       "hint": "useradd -g sets the primary group.",
-      "solution": "sudo useradd -g developers alice"
+      "solution": "sudo useradd -g developers alice",
+      "details": "- `useradd -g developers alice` makes `developers` the **primary group**.\n- Check with `id alice`."
     },
     {
       "id": "bob",
       "title": "Create `bob` with supplementary group `developers`",
       "hint": "useradd -G sets supplementary groups.",
-      "solution": "sudo useradd -G developers bob"
+      "solution": "sudo useradd -G developers bob",
+      "details": "- `useradd -G developers bob` adds `developers` as a **supplementary group**.\n- `bob` keeps his own private primary group. Check with `id bob`."
     },
     {
       "id": "dave",
@@ -42,31 +45,36 @@
       "id": "passwords",
       "title": "Set the password of `alice` and `bob` to `redhat123`",
       "hint": "passwd username, as root.",
-      "solution": "echo redhat123 | sudo passwd --stdin alice\necho redhat123 | sudo passwd --stdin bob"
+      "solution": "echo redhat123 | sudo passwd --stdin alice\necho redhat123 | sudo passwd --stdin bob",
+      "details": "- `passwd --stdin` reads the new password from standard input, so it can be scripted: `echo redhat123 | sudo passwd --stdin alice`.\n- Do this for `alice` and for `bob`."
     },
     {
       "id": "max",
       "title": "Set the maximum password age of `alice` to `90` days with a warning of `7` days",
       "hint": "chage -M and -W.",
-      "solution": "sudo chage -M 90 -W 7 alice\nsudo chage -l alice"
+      "solution": "sudo chage -M 90 -W 7 alice\nsudo chage -l alice",
+      "details": "- `chage -M 90` sets the maximum password age in days and `chage -W 7` sets the warning period.\n- Check with `sudo chage -l alice`."
     },
     {
       "id": "force",
       "title": "Force `bob` to change his password at next login",
       "hint": "chage -d 0.",
-      "solution": "sudo chage -d 0 bob"
+      "solution": "sudo chage -d 0 bob",
+      "details": "- `chage -d 0` sets the last change date to 0, so the password counts as expired.\n- `bob` must choose a new password at the next login."
     },
     {
       "id": "expire",
       "title": "Make the account of `dave` expire on `2030-01-01`",
       "hint": "chage -E takes a date.",
-      "solution": "sudo chage -E 2030-01-01 dave"
+      "solution": "sudo chage -E 2030-01-01 dave",
+      "details": "- `chage -E DATE` sets the day the account expires. The date format is `YYYY-MM-DD`.\n- Check with `sudo chage -l dave`."
     },
     {
       "id": "delete",
       "title": "Delete the group `temp-team`",
       "hint": "groupdel.",
-      "solution": "sudo groupdel temp-team"
+      "solution": "sudo groupdel temp-team",
+      "details": "- `groupdel temp-team` removes a group.\n- A group cannot be deleted while it is the primary group of a user."
     },
     {
       "id": "grade",

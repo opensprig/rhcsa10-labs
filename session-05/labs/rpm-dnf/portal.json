@@ -17,7 +17,8 @@
       "id": "owner",
       "title": "Find which package owns `/etc/ssh/sshd_config` and save the name in `~/owner.txt`",
       "hint": "rpm -qf.",
-      "solution": "rpm -qf /etc/ssh/sshd_config > ~/owner.txt\ncat ~/owner.txt"
+      "solution": "rpm -qf /etc/ssh/sshd_config > ~/owner.txt\ncat ~/owner.txt",
+      "details": "- `rpm -qf FILE` prints the package that owns a file.\n- Save the output in `~/owner.txt` with `>`."
     },
     {
       "id": "repo",
@@ -30,7 +31,8 @@
       "id": "repolist",
       "title": "Confirm that `lab-local` is listed",
       "hint": "dnf repolist.",
-      "solution": "dnf clean all\ndnf repolist"
+      "solution": "dnf clean all\ndnf repolist",
+      "details": "- `dnf repolist` lists the enabled repositories. `lab-local` must appear.\n- Run `dnf clean all` first so DNF reads the new repository file."
     },
     {
       "id": "tree",
@@ -43,13 +45,15 @@
       "id": "lsof",
       "title": "Install `lsof` from the normal repositories",
       "hint": "A plain dnf install.",
-      "solution": "sudo dnf install -y lsof"
+      "solution": "sudo dnf install -y lsof",
+      "details": "- A plain `sudo dnf install lsof` installs from the repositories that are enabled.\n- Use `-y` to answer yes to the question."
     },
     {
       "id": "history",
       "title": "Look at the transaction history",
       "hint": "dnf history.",
-      "solution": "dnf history"
+      "solution": "dnf history",
+      "details": "- `dnf history` lists every DNF transaction with its ID, date and action.\n- `dnf history info ID` shows what one transaction did."
     },
     {
       "id": "grade",

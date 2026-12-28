@@ -17,7 +17,8 @@
       "id": "usercron",
       "title": "As `student`, schedule a job every 5 minutes that runs `logger labcron`",
       "hint": "crontab -e, then */5 in the minute field.",
-      "solution": "(crontab -l 2>/dev/null; echo \"*/5 * * * * logger labcron\") | crontab -\ncrontab -l"
+      "solution": "(crontab -l 2>/dev/null; echo \"*/5 * * * * logger labcron\") | crontab -\ncrontab -l",
+      "details": "- `crontab -e` edits your own crontab. `*/5` in the minute field means every 5 minutes.\n- The line is `*/5 * * * * logger labcron`.\n- List it with `crontab -l`."
     },
     {
       "id": "syscron",
@@ -30,19 +31,22 @@
       "id": "at",
       "title": "Queue an at job in two hours that creates `/tmp/at-ran`",
       "hint": "at now + 2 hours, then the command.",
-      "solution": "echo \"touch /tmp/at-ran\" | at now + 2 hours\natq"
+      "solution": "echo \"touch /tmp/at-ran\" | at now + 2 hours\natq",
+      "details": "- `at now + 2 hours` runs a command once, in two hours. Type the command, then press **Ctrl+D**, or pipe it in with `echo`.\n- The command is `touch /tmp/at-ran`.\n- `atq` lists the queued jobs."
     },
     {
       "id": "timer",
       "title": "Create `labtimer.timer` to run daily at `03:00` and enable it",
       "hint": "OnCalendar and WantedBy=timers.target. Enable the timer, not the service.",
-      "solution": "sudo tee /etc/systemd/system/labtimer.timer <<'EOF'\n[Unit]\nDescription=Lab daily timer\n[Timer]\nOnCalendar=*-*-* 03:00:00\nPersistent=true\n[Install]\nWantedBy=timers.target\nEOF\nsudo systemctl daemon-reload\nsudo systemctl enable --now labtimer.timer\nsystemctl list-timers | grep lab"
+      "solution": "sudo tee /etc/systemd/system/labtimer.timer <<'EOF'\n[Unit]\nDescription=Lab daily timer\n[Timer]\nOnCalendar=*-*-* 03:00:00\nPersistent=true\n[Install]\nWantedBy=timers.target\nEOF\nsudo systemctl daemon-reload\nsudo systemctl enable --now labtimer.timer\nsystemctl list-timers | grep lab",
+      "details": "- A timer unit needs `OnCalendar=*-*-* 03:00:00` in its `[Timer]` section and `WantedBy=timers.target` in `[Install]`.\n- Reload systemd with `sudo systemctl daemon-reload`, then `sudo systemctl enable --now labtimer.timer`.\n- Enable the timer, not the service."
     },
     {
       "id": "tmpfiles",
       "title": "Create `/run/lab-tmp` (mode `0750`, `root:root`, cleaned after 1 day) with `tmpfiles.d`",
       "hint": "A d rule in /etc/tmpfiles.d/lab.conf, then --create.",
-      "solution": "echo \"d /run/lab-tmp 0750 root root 1d\" | sudo tee /etc/tmpfiles.d/lab.conf\nsudo systemd-tmpfiles --create\nls -ld /run/lab-tmp"
+      "solution": "echo \"d /run/lab-tmp 0750 root root 1d\" | sudo tee /etc/tmpfiles.d/lab.conf\nsudo systemd-tmpfiles --create\nls -ld /run/lab-tmp",
+      "details": "- A `tmpfiles.d` line has the type, path, mode, user, group and age: `d /run/lab-tmp 0750 root root 1d`.\n- Save it in `/etc/tmpfiles.d/lab.conf`, then run `sudo systemd-tmpfiles --create`."
     },
     {
       "id": "grade",

@@ -17,55 +17,64 @@
       "id": "port",
       "title": "Change `port=8080` to `port=9090`",
       "hint": "Vim starts in normal mode. Search with / then change the word with cw, or use :s.",
-      "solution": "# In vim: search for 8080, change the word to 9090, leave insert mode\n> /8080  Enter  cw  9090  Esc\n# Or with one substitute command:\n> :%s/port=8080/port=9090/"
+      "solution": "# In vim: search for 8080, change the word to 9090, leave insert mode\n> /8080  Enter  cw  9090  Esc\n# Or with one substitute command:\n> :%s/port=8080/port=9090/",
+      "details": "- Vim starts in **normal mode**. `/8080` and **Enter** search for the text.\n- `cw` changes the word under the cursor. Type `9090` and press **Esc**.\n- Or use one command: `:%s/port=8080/port=9090/`."
     },
     {
       "id": "mode",
       "title": "Change `mode=testing` to `mode=production` with a substitute command",
       "hint": "Use the substitute command on the current line: :s/old/new/.",
-      "solution": "# In vim, on the mode line:\n> :s/testing/production/"
+      "solution": "# In vim, on the mode line:\n> :s/testing/production/",
+      "details": "- `:s/old/new/` substitutes on the current line only.\n- Move to the `mode=` line, then run `:s/testing/production/`."
     },
     {
       "id": "demo",
       "title": "Replace every `demo` with `shop` in one command",
       "hint": "Add % before s to run the substitute on every line, and g for every match.",
-      "solution": "# In vim, for every line of the file:\n> :%s/demo/shop/g"
+      "solution": "# In vim, for every line of the file:\n> :%s/demo/shop/g",
+      "details": "- `%` makes a command apply to every line and `g` replaces every match on a line.\n- Run `:%s/demo/shop/g`."
     },
     {
       "id": "debug",
       "title": "Delete the line `debug=true`",
       "hint": "Move to the line, then delete the whole line with two letters.",
-      "solution": "# In vim: find the debug line and delete it\n> /debug  Enter  dd"
+      "solution": "# In vim: find the debug line and delete it\n> /debug  Enter  dd",
+      "details": "- Find the line with `/debug` and **Enter**.\n- `dd` deletes the whole line."
     },
     {
       "id": "owner",
       "title": "Change `owner=nobody` to `owner=student`",
       "hint": "Search for the line, then use :s to substitute the value.",
-      "solution": "# In vim: find the owner line, then replace nobody on it\n> /owner  Enter\n> :s/nobody/student/"
+      "solution": "# In vim: find the owner line, then replace nobody on it\n> /owner  Enter\n> :s/nobody/student/",
+      "details": "- Find the line with `/owner` and **Enter**.\n- Run `:s/nobody/student/` to replace the value on that line."
     },
     {
       "id": "review",
       "title": "Add a last line: `# reviewed by student`",
       "hint": "G jumps to the last line. o opens a new line below and enters insert mode.",
-      "solution": "# In vim: go to the last line, open a new line below, type the comment, leave insert mode\n> G  o  # reviewed by student  Esc"
+      "solution": "# In vim: go to the last line, open a new line below, type the comment, leave insert mode\n> G  o  # reviewed by student  Esc",
+      "details": "- `G` jumps to the last line and `o` opens a new line below it in insert mode.\n- Type `# reviewed by student`, then press **Esc**."
     },
     {
       "id": "save",
       "title": "Save the file and quit Vim",
       "hint": "Write and quit from command mode.",
-      "solution": "# In vim: save and quit\n> :wq"
+      "solution": "# In vim: save and quit\n> :wq",
+      "details": "- Press **Esc** first, then type `:wq` and **Enter**.\n- `:w` writes the file and `:q` quits."
     },
     {
       "id": "todo",
       "title": "Create `~/vimlab/todo.txt` with three lines: `buy milk`, `call mom` and `learn vim`",
       "hint": "Press i to insert, type the lines, Esc, then save.",
-      "solution": "vim ~/vimlab/todo.txt\n# In vim: press i, type the three lines, then Esc and save\n> i  (type the 3 lines)  Esc  :wq"
+      "solution": "vim ~/vimlab/todo.txt\n# In vim: press i, type the three lines, then Esc and save\n> i  (type the 3 lines)  Esc  :wq",
+      "details": "- Open the new file with `vim ~/vimlab/todo.txt`.\n- Press `i` to insert, type the three lines, press **Esc**, then save with `:wq`."
     },
     {
       "id": "copyline",
       "title": "Copy the line `learn vim` so it appears twice",
       "hint": "yy copies a line, p pastes it below.",
-      "solution": "# In vim: move to the line \"learn vim\", copy it, paste it below, save\n> yy  p  :wq"
+      "solution": "# In vim: move to the line \"learn vim\", copy it, paste it below, save\n> yy  p  :wq",
+      "details": "- `yy` copies (yanks) the current line and `p` pastes it below.\n- Put the cursor on the line `learn vim`, press `yy` then `p`, and save with `:wq`."
     },
     {
       "id": "grade",

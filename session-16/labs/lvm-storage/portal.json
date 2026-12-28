@@ -17,37 +17,43 @@
       "id": "pv",
       "title": "Create a physical volume on the first disk (`/dev/sdb`)",
       "hint": "pvcreate.",
-      "solution": "sudo pvcreate /dev/sdb"
+      "solution": "sudo pvcreate /dev/sdb",
+      "details": "- A **physical volume** (PV) is a disk prepared for LVM: `sudo pvcreate /dev/sdb`.\n- Check with `sudo pvs`."
     },
     {
       "id": "vg",
       "title": "Create the volume group `vglab` on it",
       "hint": "vgcreate.",
-      "solution": "sudo vgcreate vglab /dev/sdb"
+      "solution": "sudo vgcreate vglab /dev/sdb",
+      "details": "- A **volume group** (VG) pools one or more PVs: `sudo vgcreate vglab /dev/sdb`.\n- Check with `sudo vgs`."
     },
     {
       "id": "lv",
       "title": "Create a `300 MB` logical volume `lvdata` in `vglab`",
       "hint": "lvcreate -n and -L.",
-      "solution": "sudo lvcreate -n lvdata -L 300M vglab"
+      "solution": "sudo lvcreate -n lvdata -L 300M vglab",
+      "details": "- A **logical volume** (LV) is a slice of a volume group: `sudo lvcreate -n lvdata -L 300M vglab`.\n- `-n` sets the name and `-L` the size. Check with `sudo lvs`."
     },
     {
       "id": "mount",
       "title": "Format it with XFS and mount it on `/lvdata` permanently",
       "hint": "mkfs.xfs, mkdir, an fstab line with the LV path.",
-      "solution": "sudo mkfs.xfs /dev/vglab/lvdata\nsudo mkdir /lvdata\necho \"/dev/vglab/lvdata /lvdata xfs defaults 0 0\" | sudo tee -a /etc/fstab\nsudo systemctl daemon-reload\nsudo mount -a\nfindmnt /lvdata"
+      "solution": "sudo mkfs.xfs /dev/vglab/lvdata\nsudo mkdir /lvdata\necho \"/dev/vglab/lvdata /lvdata xfs defaults 0 0\" | sudo tee -a /etc/fstab\nsudo systemctl daemon-reload\nsudo mount -a\nfindmnt /lvdata",
+      "details": "- Create the file system with `sudo mkfs.xfs /dev/vglab/lvdata` and the mount point with `sudo mkdir /lvdata`.\n- Add `/dev/vglab/lvdata /lvdata xfs defaults 0 0` to `/etc/fstab`.\n- Run `sudo systemctl daemon-reload` and `sudo mount -a`, then check with `findmnt /lvdata`."
     },
     {
       "id": "vgextend",
       "title": "Add the second disk (`/dev/sdc`) to `vglab`",
       "hint": "pvcreate, then vgextend.",
-      "solution": "sudo pvcreate /dev/sdc\nsudo vgextend vglab /dev/sdc\nsudo vgs"
+      "solution": "sudo pvcreate /dev/sdc\nsudo vgextend vglab /dev/sdc\nsudo vgs",
+      "details": "- Prepare the second disk with `sudo pvcreate /dev/sdc`, then add it with `sudo vgextend vglab /dev/sdc`.\n- `sudo vgs` should show more free space."
     },
     {
       "id": "extend",
       "title": "Grow `lvdata` by `300 MB` together with its file system",
       "hint": "lvextend with -r.",
-      "solution": "sudo lvextend -L +300M -r /dev/vglab/lvdata\ndf -h /lvdata"
+      "solution": "sudo lvextend -L +300M -r /dev/vglab/lvdata\ndf -h /lvdata",
+      "details": "- `sudo lvextend -L +300M -r /dev/vglab/lvdata` grows the volume by 300 MB.\n- `-r` also grows the file system while it stays mounted. Check with `df -h /lvdata`."
     },
     {
       "id": "grade",

@@ -17,43 +17,50 @@
       "id": "backup-dir",
       "title": "Create the directory `~/backup`",
       "hint": "A plain mkdir is enough.",
-      "solution": "mkdir ~/backup"
+      "solution": "mkdir ~/backup",
+      "details": "- `mkdir` creates a directory.\n- The directory `~/backup` will hold the links you make in the next tasks."
     },
     {
       "id": "hard",
       "title": "Create the hard link `~/backup/report.hard`",
       "hint": "ln without options makes a hard link. Give the source first, then the new name.",
-      "solution": "ln ~/docs/report.txt ~/backup/report.hard"
+      "solution": "ln ~/docs/report.txt ~/backup/report.hard",
+      "details": "- A **hard link** is a second name for the same data. `ln SOURCE NAME` creates it.\n- The source is `~/docs/report.txt` and the new name is `~/backup/report.hard`."
     },
     {
       "id": "sym",
       "title": "Create the symbolic link `~/backup/report.sym`",
       "hint": "ln needs the option for symbolic links. Use the absolute path of the target.",
-      "solution": "ln -s /home/student/docs/report.txt ~/backup/report.sym"
+      "solution": "ln -s /home/student/docs/report.txt ~/backup/report.sym",
+      "details": "- A **symbolic link** stores the path of its target. `ln -s TARGET NAME` creates it.\n- Use the full path `/home/student/docs/report.txt` as the target so the link works from any directory."
     },
     {
       "id": "append",
       "title": "Append `Reviewed` through the hard link and read all names",
       "hint": "Append with >>. Think about which names point to the same data.",
-      "solution": "echo Reviewed >> ~/backup/report.hard\ncat ~/docs/report.txt ~/backup/report.sym"
+      "solution": "echo Reviewed >> ~/backup/report.hard\ncat ~/docs/report.txt ~/backup/report.sym",
+      "details": "- `>>` adds text to the end of a file without removing the old text.\n- Append `Reviewed` through the hard link, then read the original and the symbolic link with `cat`.\n- All three names show the new line, because they reach the same data."
     },
     {
       "id": "inodes",
       "title": "Compare inode numbers and link counts",
       "hint": "ls has an option that prints inode numbers. Compare the link count column too.",
-      "solution": "ls -li ~/docs/report.txt ~/backup/"
+      "solution": "ls -li ~/docs/report.txt ~/backup/",
+      "details": "- `ls -li` prints the **inode number** in the first column and the **link count** in the third.\n- The original and the hard link share one inode number. The symbolic link has its own inode."
     },
     {
       "id": "delete",
       "title": "Delete the original and read both links",
       "hint": "After rm, only one kind of link still reaches the data.",
-      "solution": "rm ~/docs/report.txt\ncat ~/backup/report.hard\ncat ~/backup/report.sym"
+      "solution": "rm ~/docs/report.txt\ncat ~/backup/report.hard\ncat ~/backup/report.sym",
+      "details": "- Delete `~/docs/report.txt` with `rm`, then read both links with `cat`.\n- The hard link still shows the data. The symbolic link is now broken, because its path no longer exists."
     },
     {
       "id": "recreate",
       "title": "Create a new original and read both links again",
       "hint": "A symbolic link follows a path; a hard link follows an inode.",
-      "solution": "echo \"Quarterly report v2\" > ~/docs/report.txt\ncat ~/backup/report.sym\ncat ~/backup/report.hard"
+      "solution": "echo \"Quarterly report v2\" > ~/docs/report.txt\ncat ~/backup/report.sym\ncat ~/backup/report.hard",
+      "details": "- Write a new `~/docs/report.txt` with `echo ... >`.\n- The symbolic link works again, because it follows the path. The hard link still shows the old data, because it follows the old inode."
     }
   ]
 }

@@ -17,25 +17,29 @@
       "id": "reg-workstation",
       "title": "Register `workstation`",
       "hint": "The tool is subscription-manager. It asks for your Red Hat Developer username and password.",
-      "solution": "sudo subscription-manager register\nsudo subscription-manager identity"
+      "solution": "sudo subscription-manager register\nsudo subscription-manager identity",
+      "details": "- `subscription-manager register` connects the machine to your Red Hat Developer account.\n- Enter your account name and password when it asks.\n- Check with `sudo subscription-manager identity`, which prints the system identity."
     },
     {
       "id": "reg-servera",
       "title": "Register `servera`",
       "hint": "Log in with ssh first, register there, then exit back to workstation.",
-      "solution": "ssh servera\nsudo subscription-manager register\nsudo subscription-manager identity\nexit"
+      "solution": "ssh servera\nsudo subscription-manager register\nsudo subscription-manager identity\nexit",
+      "details": "- Log in with `ssh servera`, register there, then type `exit` to return to **workstation**.\n- Check with `sudo subscription-manager identity`."
     },
     {
       "id": "reg-serverb",
       "title": "Register `serverb`",
       "hint": "Same steps as servera, on serverb.",
-      "solution": "ssh serverb\nsudo subscription-manager register\nsudo subscription-manager identity\nexit"
+      "solution": "ssh serverb\nsudo subscription-manager register\nsudo subscription-manager identity\nexit",
+      "details": "- Repeat the steps of the previous task on `serverb`.\n- Type `exit` to return to **workstation** when you are done."
     },
     {
       "id": "repolist",
       "title": "Confirm BaseOS and AppStream on every VM",
       "hint": "A dnf subcommand lists enabled repositories. Look for BaseOS and AppStream.",
-      "solution": "dnf repolist"
+      "solution": "dnf repolist",
+      "details": "- `dnf repolist` lists the enabled repositories.\n- Look for **BaseOS** and **AppStream** on `workstation`, `servera` and `serverb`."
     },
     {
       "id": "grade",

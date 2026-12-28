@@ -17,19 +17,22 @@
       "id": "look",
       "title": "Find the empty disk",
       "hint": "lsblk.",
-      "solution": "lsblk"
+      "solution": "lsblk",
+      "details": "- `lsblk` lists the block devices as a tree.\n- The empty disk has no partitions and no mount point. This lab uses it in the next tasks."
     },
     {
       "id": "parts",
       "title": "Create a GPT label, a `500 MiB` partition and a `256 MiB` swap partition",
       "hint": "parted mklabel gpt, then two mkpart commands.",
-      "solution": "sudo parted /dev/sdb mklabel gpt\nsudo parted /dev/sdb mkpart data xfs 1MiB 501MiB\nsudo parted /dev/sdb mkpart swap linux-swap 501MiB 757MiB\nsudo udevadm settle\nlsblk /dev/sdb"
+      "solution": "sudo parted /dev/sdb mklabel gpt\nsudo parted /dev/sdb mkpart data xfs 1MiB 501MiB\nsudo parted /dev/sdb mkpart swap linux-swap 501MiB 757MiB\nsudo udevadm settle\nlsblk /dev/sdb",
+      "details": "- `parted /dev/sdb mklabel gpt` creates the partition table.\n- Two `mkpart` commands create the partitions: `data xfs 1MiB 501MiB` and `swap linux-swap 501MiB 757MiB`.\n- Check with `lsblk /dev/sdb`."
     },
     {
       "id": "xfs",
       "title": "Create an XFS file system on the first partition",
       "hint": "mkfs.xfs.",
-      "solution": "sudo mkfs.xfs /dev/sdb1"
+      "solution": "sudo mkfs.xfs /dev/sdb1",
+      "details": "- `sudo mkfs.xfs /dev/sdb1` creates the XFS file system on the first partition.\n- This erases anything on the partition."
     },
     {
       "id": "mount",
@@ -42,7 +45,8 @@
       "id": "swap",
       "title": "Create swap on the second partition, activate it and make it permanent",
       "hint": "mkswap, swapon, UUID line with type swap.",
-      "solution": "sudo mkswap /dev/sdb2\nUUID=$(sudo blkid -s UUID -o value /dev/sdb2)\necho \"UUID=$UUID none swap defaults 0 0\" | sudo tee -a /etc/fstab\nsudo systemctl daemon-reload\nsudo swapon -a\nswapon --show"
+      "solution": "sudo mkswap /dev/sdb2\nUUID=$(sudo blkid -s UUID -o value /dev/sdb2)\necho \"UUID=$UUID none swap defaults 0 0\" | sudo tee -a /etc/fstab\nsudo systemctl daemon-reload\nsudo swapon -a\nswapon --show",
+      "details": "- `sudo mkswap /dev/sdb2` prepares the partition as swap.\n- Add `UUID=... none swap defaults 0 0` to `/etc/fstab` to make it permanent.\n- `sudo swapon -a` activates it. Check with `swapon --show`."
     },
     {
       "id": "grade",

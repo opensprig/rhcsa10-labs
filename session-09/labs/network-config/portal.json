@@ -17,37 +17,43 @@
       "id": "look",
       "title": "List your devices, connections and addresses",
       "hint": "nmcli and ip.",
-      "solution": "nmcli device status\nnmcli connection show\nip -br addr"
+      "solution": "nmcli device status\nnmcli connection show\nip -br addr",
+      "details": "- `nmcli device status` lists the network devices.\n- `nmcli connection show` lists the connection profiles.\n- `ip -br addr` lists the addresses in a short form."
     },
     {
       "id": "add",
       "title": "Create the connection `labnet` on a `dummy` interface `dummy1` with the address `10.99.0.1/24`",
       "hint": "nmcli connection add type dummy with ifname and con-name.",
-      "solution": "sudo nmcli connection add type dummy ifname dummy1 con-name labnet ipv4.method manual ipv4.addresses 10.99.0.1/24"
+      "solution": "sudo nmcli connection add type dummy ifname dummy1 con-name labnet ipv4.method manual ipv4.addresses 10.99.0.1/24",
+      "details": "- `nmcli connection add type dummy` creates a profile on a virtual interface, so the lab does not touch your real network.\n- Set `ifname dummy1`, `con-name labnet`, `ipv4.method manual` and `ipv4.addresses 10.99.0.1/24`."
     },
     {
       "id": "second",
       "title": "Add the second address `10.99.0.2/24` to `labnet`",
       "hint": "A plus sign adds a value.",
-      "solution": "sudo nmcli connection modify labnet +ipv4.addresses 10.99.0.2/24"
+      "solution": "sudo nmcli connection modify labnet +ipv4.addresses 10.99.0.2/24",
+      "details": "- A plus sign before the property adds a value instead of replacing it: `+ipv4.addresses`.\n- Use `nmcli connection modify labnet`."
     },
     {
       "id": "dns",
       "title": "Set the DNS server `10.99.0.53` and search domain `lab.example.com` on `labnet`",
       "hint": "ipv4.dns and ipv4.dns-search.",
-      "solution": "sudo nmcli connection modify labnet ipv4.dns 10.99.0.53 ipv4.dns-search lab.example.com"
+      "solution": "sudo nmcli connection modify labnet ipv4.dns 10.99.0.53 ipv4.dns-search lab.example.com",
+      "details": "- `ipv4.dns` sets the DNS server and `ipv4.dns-search` sets the search domain.\n- Use `nmcli connection modify labnet`."
     },
     {
       "id": "up",
       "title": "Bring `labnet` up and check the addresses",
       "hint": "connection up, then ip addr.",
-      "solution": "sudo nmcli connection up labnet\nip -br addr show dummy1"
+      "solution": "sudo nmcli connection up labnet\nip -br addr show dummy1",
+      "details": "- `nmcli connection up labnet` activates the profile with the new settings.\n- `ip -br addr show dummy1` should list both addresses."
     },
     {
       "id": "hosts",
       "title": "Add the name `app.lab.example.com` (alias `app`) for `10.99.0.10` to `/etc/hosts`",
       "hint": "Append a line with the address and the names.",
-      "solution": "echo \"10.99.0.10 app.lab.example.com app\" | sudo tee -a /etc/hosts\ngetent hosts app"
+      "solution": "echo \"10.99.0.10 app.lab.example.com app\" | sudo tee -a /etc/hosts\ngetent hosts app",
+      "details": "- `/etc/hosts` maps names to addresses. One line holds the address followed by its names.\n- Add `10.99.0.10 app.lab.example.com app` with `sudo tee -a`.\n- Check with `getent hosts app`."
     },
     {
       "id": "grade",
