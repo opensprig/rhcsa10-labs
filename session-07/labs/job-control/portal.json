@@ -2,56 +2,56 @@
   "format": 1,
   "key": "job-control",
   "title": "Run Jobs in the Background and Send Signals",
-  "instructions": "Start background jobs that survive a logout, suspend and resume a job, stop a process by name, stop every process of one user and look up signal numbers. Start the lab on workstation, complete the tasks, then run the grader on workstation.",
+  "instructions": "In this lab you will learn how to keep a command running after you log out, suspend and resume a job, stop processes by name or by user, and look up signal numbers. Start the lab on **workstation**, do the tasks on **servera**, then run the grader on **workstation**.\n\n**Objectives**\n\n- Start a background job that survives a logout with `nohup`\n- Suspend a foreground job with **Ctrl+Z** and resume it with `bg`\n- Stop one process by name with `pkill`\n- Stop every process of one user with `sudo pkill -u`\n- Save signal numbers with `kill -l`",
   "snapshot_first": false,
   "duration_minutes": null,
   "steps": [
     {
       "id": "start",
-      "title": "Start the lab and log in to servera",
-      "details": "Every lab begins on **workstation**. Start the lab by using the command `oslab start job-control` or by clicking the **Start lab** button on the portal. Then connect to **servera** using SSH or Console.\n\nSetup started one `labsleep 3004` process as `student`, and three `labsleep` processes as the user `tester`. `labsleep` is a copy of the `sleep` command with another name, so it is easy to find with `ps`.",
+      "title": "Start the lab with `oslab start job-control` and log in to `servera`",
+      "details": "Run the start command on **workstation**, then connect with `ssh servera` or the Console.\n\nSetup started `labsleep 3004` as `student` and three `labsleep` processes as `tester`. `labsleep` is a copy of `sleep` with another name, so `ps` finds it easily.",
       "hint": "Start on workstation, then ssh.",
       "solution": "oslab start job-control\nssh servera"
     },
     {
       "id": "nohup",
-      "title": "Start sleep 3001 in the background so that it survives a logout",
-      "details": "A normal background job (started with `&`) receives a hangup signal when you log out and stops. `nohup` makes the command ignore that signal.\n\nStart `sleep 3001` with `nohup` and put it in the background with `&`. Use `jobs` to see it and `ps -u student` to find it.",
+      "title": "Start `sleep 3001` in the background with `nohup` so that it survives a logout",
+      "details": "A job started with `&` gets a hangup signal at logout and stops. `nohup` makes the command ignore that signal.\n\nCheck it with `jobs` and `ps -u student`.",
       "hint": "nohup COMMAND &",
       "solution": "nohup sleep 3001 &\njobs\nps -u student -o pid,stat,cmd | grep '[s]leep 3001'"
     },
     {
       "id": "suspend",
-      "title": "Run sleep 3002 in the foreground, suspend it with Ctrl+Z and resume it in the background",
-      "details": "Run `sleep 3002` normally, without `&`. Your terminal waits. Press **Ctrl+Z** to suspend (stop) the job: the shell prints `Stopped`. Then type `bg` to let it continue in the background.\n\n`jobs` shows the state: `Stopped` before `bg` and `Running` after it. Leave the job running.",
+      "title": "Run `sleep 3002`, suspend it with **Ctrl+Z**, then resume it in the background with `bg`",
+      "details": "Run `sleep 3002` without `&` and press **Ctrl+Z**: the shell prints `Stopped`. Type `bg` to let it continue.\n\n`jobs` shows `Stopped` before `bg` and `Running` after it. Leave the job running.",
       "hint": "Ctrl+Z suspends. bg resumes in the background.",
       "solution": "sleep 3002\n# press Ctrl+Z, then:\nbg\njobs"
     },
     {
       "id": "stop-student",
-      "title": "Stop the labsleep process that belongs to student",
-      "details": "Setup started `labsleep 3004` for you. Find it with `ps` or `pgrep -a labsleep`, and end it with `kill` (by PID) or `pkill` (by name). By default these send signal 15 (SIGTERM), which asks the process to stop politely.\n\nTake care to stop only that process. Do not touch the `sleep 3001` and `sleep 3002` jobs.",
+      "title": "Stop the `labsleep 3004` process that belongs to `student`",
+      "details": "Find it with `pgrep -a labsleep`, then end it with `kill PID` or `pkill`. Both send signal 15 (`TERM`), which asks the process to stop.\n\nStop only that process: leave `sleep 3001` and `sleep 3002` running.",
       "hint": "pgrep -a labsleep, then kill PID. Or pkill -u student labsleep.",
       "solution": "pgrep -a labsleep\npkill -u student labsleep\npgrep -a labsleep"
     },
     {
       "id": "stop-tester",
-      "title": "Stop every process of the user tester",
-      "details": "The user `tester` has three `labsleep` processes. To stop **all** processes of one user at once, use `pkill` with the user option (`-u`). You need `sudo`, because they belong to another user.\n\nDo not delete the account: only stop its processes. Confirm with `pgrep -u tester`, which should print nothing.",
+      "title": "Stop every process of the user `tester` with `sudo pkill -u tester`",
+      "details": "`pkill -u` ends all processes of one user. You need `sudo` because they belong to another user.\n\nDo not delete the account. Check with `pgrep -u tester`, which should print nothing.",
       "hint": "sudo pkill -u USER",
       "solution": "pgrep -u tester -a\nsudo pkill -u tester\npgrep -u tester -a"
     },
     {
       "id": "signals",
-      "title": "Save the numbers of the signals TERM, KILL and HUP in ~/signals.txt",
-      "details": "Each signal has a name and a number. `kill -l` lists them all, and `kill -l NAME` prints the number of one signal. You can give several names at once.\n\nSave the numbers of `TERM`, `KILL` and `HUP`, **in that order**, one per line, in `/home/student/signals.txt` (also written `~/signals.txt`). The file should hold three lines.",
+      "title": "Save the numbers of `TERM`, `KILL` and `HUP`, in that order, in `~/signals.txt`",
+      "details": "`kill -l NAME` prints the number of a signal, and it accepts several names at once.\n\nThe file `/home/student/signals.txt` (also written `~/signals.txt`) should hold three lines.",
       "hint": "kill -l TERM KILL HUP",
       "solution": "kill -l TERM KILL HUP > ~/signals.txt\ncat ~/signals.txt"
     },
     {
       "id": "grade",
-      "title": "Grade on workstation",
-      "details": "Check your progress by running the command `oslab grade job-control` or by using the **Check** button on the learning portal. Once all tasks pass, click the **Finish lab** button or run the command `oslab finish job-control` from workstation.",
+      "title": "Run `oslab grade job-control` on workstation",
+      "details": "You can also click the **Check** button on the portal. Once all tasks pass, run `oslab finish job-control` or click **Finish lab**.",
       "hint": "Run it on workstation. Fix any FAIL line and grade again.",
       "solution": "oslab grade job-control"
     }
